@@ -1,33 +1,49 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Image from 'next/image';
+import PawLogo from './PawLogo';
 import ReadingPaws from './ReadingPaws';
 import { useState } from 'react';
-import type { Dispatch, SetStateAction } from 'react';
-const LOGO_DARK = '/doyeon-icon-background-256.png';
-const LOGO_LIGHT = '/doyeon-icon-transparent-256.png';
+import type { CSSProperties, Dispatch, SetStateAction } from 'react';
 const LABEL = 'font-mono text-[12px] leading-4 font-medium tracking-[0.08em] uppercase';
 const NAV = [
-  { href: '/about', label: 'About' },
-  { href: '/projects', label: 'Projects' },
+  { href: '/gallery', label: 'Gallery' },
   { href: '/writing', label: 'Writing' },
 ];
 
-export default function SiteNav({ light, setLight, progress = false }: { light: boolean; setLight: Dispatch<SetStateAction<boolean>>; progress?: boolean }) {
+// the transparent and glass navs sit on the always-dark hero theme, so they keep dark-theme colours
+const DARK_VARS = {
+  '--ground': '#0a0c0b', '--raised': '#1a1e1b', '--line': '#272c28',
+  '--ink': '#e9ede8', '--muted': '#949b95', '--green-text': '#5bd684',
+} as CSSProperties;
+
+/**
+ * `transparent`: floats over the home page's scene with no background.
+ * `glass`: sticky and translucent, for pages in the hero's theme (Writing, Gallery).
+ */
+export default function SiteNav({ light, setLight, progress = false, transparent = false, glass = false }: { light: boolean; setLight: Dispatch<SetStateAction<boolean>>; progress?: boolean; transparent?: boolean; glass?: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const focusRing = 'focus-visible:outline-2 focus-visible:outline-[var(--green-text)] focus-visible:outline-offset-[-5px]';
   return (
-      <header className="sticky top-0 z-20 flex-none border-b border-[var(--line)] bg-[var(--ground)]">
+      <header
+        style={transparent || glass ? DARK_VARS : undefined}
+        className={[
+          'top-0 z-20 flex-none border-b border-[var(--line)]',
+          glass ? 'sticky bg-[#0c0f13]/70 backdrop-blur-md'
+            : !transparent ? 'sticky bg-[var(--ground)]'
+            // the open phone menu needs a backing to stay readable over the scene
+            : `absolute inset-x-0 ${menuOpen ? 'bg-[#0c0f13]/85 backdrop-blur-md' : 'bg-transparent'}`,
+        ].join(' ')}
+      >
         <div className="flex min-h-14 flex-wrap items-stretch">
           <Link
             href="/"
             aria-label="Doyeon, home"
             className={`flex min-h-14 items-center border-r border-[var(--line)] px-[clamp(16px,2.4cqw,32px)] no-underline @max-[700px]:min-h-12 ${focusRing}`}
           >
-            <Image width={256} height={256} src={light ? LOGO_LIGHT : LOGO_DARK} alt="Doyeon" className="block h-9 w-auto @max-[700px]:h-8" />
+            <PawLogo dark={!light || transparent || glass} className="size-9 @max-[700px]:size-8" />
           </Link>
 
           <nav

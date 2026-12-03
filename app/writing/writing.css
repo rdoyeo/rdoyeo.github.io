@@ -61,3 +61,11 @@
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
 .prose [id] { scroll-margin-top: 130px; }
+
+/* archive rows: titles pick up the hero's RGB split on hover */
+.post-row .post-title { transition: color .2s ease, text-shadow .2s ease; }
+.post-row:hover .post-title, .post-row:focus-visible .post-title {
+  color: var(--teal);
+  text-shadow: -2px 0 color-mix(in srgb, var(--crimson) 70%, transparent), 2px 0 color-mix(in srgb, var(--teal) 45%, transparent);
+}
+@media (prefers-reduced-motion: reduce) { .post-row .post-title { transition: none; } }

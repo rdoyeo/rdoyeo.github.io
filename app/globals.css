@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-figtree), var(--font-korean-sans), sans-serif;
-  --font-serif: var(--font-newsreader), var(--font-korean-serif), Georgia, serif;
+  --font-serif: var(--font-eb-garamond), var(--font-korean-serif), Georgia, serif;
   --font-mono: var(--font-plex);
 }
 
@@ -71,11 +71,3 @@ html { scroll-behavior: smooth; }
   --terminal-background: #ffffff;
 }
 body { background: var(--ground); color: var(--ink); }
-
-/* Solid card surfaces cover the snow layer, including between card contents. */
-.project-card {
-  background-color: #0d0f0e;
-}
-:root[data-theme='light'] .project-card {
-  background-color: #fcfcfc;
-}
