@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, Figtree, EB_Garamond, Noto_Serif_KR, Noto_Sans_KR } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono, Figtree, EB_Garamond, Noto_Serif_KR, Noto_Sans_KR, Geist } from "next/font/google";
 import "./globals.css";
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const sans = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex" });
@@ -17,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('doyeon-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';document.documentElement.style.colorScheme=t==='light'?'light':'dark'}catch(e){}` }} /></head><body className={`${sans.variable} ${mono.variable} ${headings.variable} ${serif.variable} ${koreanSerif.variable} ${koreanSans.variable} antialiased`}>{children}</body></html>;
+  return <html lang="en" data-theme="dark" style={{ colorScheme: 'dark' }} className={cn("font-sans", geist.variable)}><body className={`${sans.variable} ${mono.variable} ${headings.variable} ${serif.variable} ${koreanSerif.variable} ${koreanSans.variable} antialiased`}>{children}</body></html>;
 }

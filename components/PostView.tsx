@@ -2,7 +2,7 @@ import MokshaChrome from '@/components/MokshaChrome';
 import LangSwitch from '@/components/LangSwitch';
 import Markdown from '@/components/Markdown';
 import ZoomableArticle from '@/components/ZoomableArticle';
-import { LANGS, formatDate, postHref } from '@/lib/posts';
+import { LANGS, formatDate, postHref, tagHref } from '@/lib/posts';
 import type { Post, PostVersion } from '@/lib/posts';
 
 const MONO = "font-mono";
@@ -35,9 +35,14 @@ export default function PostView({ post, version }: { post: Post; version: PostV
               {version.tags.length > 0 && (
                 <span className="flex flex-wrap gap-2">
                   {version.tags.map((t) => (
-                    <span key={t} className="rounded-md border border-[var(--teal)]/50 px-2 py-[3px] text-[var(--teal)]">
+                    <a
+                      key={t}
+                      href={tagHref(version.lang, t)}
+                      aria-label={ko ? `태그 ${t}의 모든 글` : `All posts tagged ${t}`}
+                      className="rounded-md border border-[var(--teal)]/50 px-2 py-[3px] text-[var(--teal)] no-underline transition-colors hover:border-[var(--teal)] hover:bg-[var(--teal)]/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--teal)]"
+                    >
                       {t}
-                    </span>
+                    </a>
                   ))}
                 </span>
               )}

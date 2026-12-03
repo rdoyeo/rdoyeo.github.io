@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useFrame, useLoader, useThree } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
-import { Color, LinearSRGBColorSpace, Object3D, WebGLRenderTarget, type Group, type InstancedMesh, type Mesh } from 'three';
+import { Color, LinearSRGBColorSpace, Object3D, WebGLRenderTarget, type Group, type InstancedBufferAttribute, type InstancedMesh, type Mesh } from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { BackfaceMaterial, RefractionMaterial } from './materials';
 import { useBlock } from './blocks';
@@ -26,7 +26,8 @@ function follow(data: Placed, mobile: boolean, sectionHeight: number) {
 }
 
 /**
- * Refractive glass: the hero diamond and a trail of paw prints. This takes over rendering for
+ * Refractive glass: the hero diamond and a trail of paw prints, each a button that scrolls to
+ * its project and lights up when hovered. This takes over rendering for
  * the whole canvas: it draws the scene into an env target, the glass's back faces into a
  * normal target, then composites the refracting front faces on top.
  */
@@ -41,10 +42,13 @@ export default function Glass() {
   const { contentMaxWidth, sectionHeight, mobile } = useBlock();
   const diamonds = useRef<InstancedMesh>(null!);
   const paws = useRef<InstancedMesh>(null!);
-  // follows the last paw print, carrying its back-to-top button
-  const lastPaw = useRef<Group>(null!);
+  // a group follows each paw print, carrying its button: clicking scrolls to the print's project
+  const anchors = useRef<Group[]>([]);
   const hero = useHero();
-  const lastPawSize = contentMaxWidth * 0.28 * state.paws[state.paws.length - 1].scale * state.zoom;
+  // which print the pointer (or focus) is on, and each print's glow, eased toward it
+  const hovered = useRef(-1);
+  const glow = useRef<InstancedBufferAttribute>(null!);
+  const [glowValues] = useState(() => new Float32Array(state.paws.length));
   const ratio = gl.getPixelRatio();
 
   const [envFbo, backfaceFbo, backfaceMaterial, refractionMaterial] = useMemo(() => {
@@ -90,7 +94,11 @@ export default function Glass() {
       paws.current.setMatrixAt(i, dummy.matrix);
     });
     paws.current.instanceMatrix.needsUpdate = true;
-    lastPaw.current.position.copy(state.paws[state.paws.length - 1].pos);
+    state.paws.forEach((data, i) => {
+      anchors.current[i]?.position.copy(data.pos);
+      glow.current.setX(i, lerp(glow.current.getX(i), hovered.current === i ? 1 : 0, 0.15));
+    });
+    glow.current.needsUpdate = true;
 
     gl.autoClear = false;
     gl.setClearColor(BACKGROUND, 1);
@@ -117,19 +125,32 @@ export default function Glass() {
   return (
     <group position={[0, 0, 50]}>
       <instancedMesh ref={diamonds} layers={1} args={[diamondGeometry, refractionMaterial, state.diamonds.length]} frustumCulled={false} />
-      <instancedMesh ref={paws} layers={1} args={[pawGeometry, refractionMaterial, state.paws.length]} frustumCulled={false} />
-      <group ref={lastPaw}>
-        <Html portal={hero?.overlay} center>
-          <button
-            type="button"
-            className="hit"
-            aria-label="Back to the top"
-            title="Back to the top"
-            style={{ width: lastPawSize, height: lastPawSize, borderRadius: '50%' }}
-            onClick={hero?.scrollToTop}
-          />
-        </Html>
-      </group>
+      <instancedMesh ref={paws} layers={1} args={[pawGeometry, refractionMaterial, state.paws.length]} frustumCulled={false}>
+        <instancedBufferAttribute ref={glow} attach="geometry-attributes-glow" args={[glowValues, 1]} />
+      </instancedMesh>
+      {state.paws.map((paw, i) => {
+        const size = contentMaxWidth * 0.28 * paw.scale * state.zoom;
+        const on = () => { hovered.current = i; };
+        const off = () => { if (hovered.current === i) hovered.current = -1; };
+        return (
+          <group key={i} ref={(g) => { if (g) anchors.current[i] = g; }}>
+            <Html portal={hero?.overlay} center>
+              <button
+                type="button"
+                className="hit"
+                aria-label={paw.label}
+                title={paw.label}
+                style={{ width: size, height: size, borderRadius: '50%' }}
+                onClick={() => hero?.scrollToOffset(paw.to)}
+                onPointerEnter={on}
+                onPointerLeave={off}
+                onFocus={on}
+                onBlur={off}
+              />
+            </Html>
+          </group>
+        );
+      })}
     </group>
   );
 }

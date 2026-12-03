@@ -52,3 +52,9 @@ export function outline(text: string): Outline {
   }
   return { d, width: x, ascender: f.ascender, descender: f.descender };
 }
+
+/** whether the face has a glyph for every character of `text` (it has no Hangul, for one) */
+export function covers(text: string): boolean {
+  const f = load();
+  return [...text].every((ch) => /\s/.test(ch) || ch in f.glyphs);
+}

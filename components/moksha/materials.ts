@@ -106,7 +106,11 @@ export class RefractionMaterial extends ShaderMaterial {
     super({
       vertexShader: `varying vec3 worldNormal;
       varying vec3 viewDirection;
+      // 0..1 per instance: lights a paw print up like the logo while it's hovered (0 when absent)
+      attribute float glow;
+      varying float vGlow;
       void main() {
+        vGlow = glow;
         vec4 transformedNormal = vec4(normal, 0.);
         vec4 transformedPosition = vec4(position, 1.0);
         #ifdef USE_INSTANCING
@@ -122,6 +126,19 @@ export class RefractionMaterial extends ShaderMaterial {
       uniform vec2 resolution;
       varying vec3 worldNormal;
       varying vec3 viewDirection;
+      varying float vGlow;
+      float lobe(vec3 r, vec3 dir, float sharpness) {
+        return pow(max(dot(r, normalize(dir)), 0.0), sharpness);
+      }
+      // the nav logo's look: a bright rim, white highlights and teal and crimson glints
+      vec3 luminate(vec3 n) {
+        vec3 r = reflect(vec3(0.0, 0.0, -1.0), n);
+        float rim = pow(1.0 - abs(n.z), 2.5);
+        float white = lobe(r, vec3(0.0, 1.0, 0.35), 10.0) * 1.4 + lobe(r, vec3(-0.6, 0.3, 0.75), 40.0) * 2.0;
+        return vec3(1.0) * (white + rim * 1.1)
+          + vec3(0.18, 0.91, 0.76) * lobe(r, vec3(1.0, -0.15, 0.3), 18.0) * 0.7
+          + vec3(0.83, 0.03, 0.29) * lobe(r, vec3(-1.0, -0.3, -0.1), 18.0) * 0.7;
+      }
       float fresnelFunc(vec3 viewDirection, vec3 worldNormal) {
         return pow(1.05 + dot(viewDirection, worldNormal), 100.0);
       }
@@ -129,7 +146,8 @@ export class RefractionMaterial extends ShaderMaterial {
         vec2 uv = gl_FragCoord.xy / resolution;
         vec3 normal = worldNormal * (1.0 - 0.7) - texture2D(backfaceMap, uv).rgb * 0.7;
         vec4 color = texture2D(envMap, uv += refract(viewDirection, normal, 1.0/1.5).xy);
-        gl_FragColor = vec4(mix(color.rgb, vec3(0.4), fresnelFunc(viewDirection, normal)), 1.0);
+        vec3 glass = mix(color.rgb, vec3(0.4), fresnelFunc(viewDirection, normal));
+        gl_FragColor = vec4(glass + luminate(normalize(worldNormal)) * vGlow, 1.0);
       }`,
       uniforms: {
         envMap: { value: options.envMap },

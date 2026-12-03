@@ -6,11 +6,9 @@ vi.mock('next/dynamic', () => ({ default: () => () => <div data-testid="moksha-h
 
 import HomePage from '../components/HomePage';
 
-it('toggles theme and expands and closes the mobile menu', () => {
-  const { container } = render(<HomePage />);
-  expect(container.firstElementChild?.getAttribute('data-theme')).toBe('dark');
-  fireEvent.click(screen.getByRole('button', { name: 'Switch between dark and light mode' }));
-  expect(container.firstElementChild?.getAttribute('data-theme')).toBe('light');
+it('has no theme switch, and expands and closes the mobile menu', () => {
+  render(<HomePage />);
+  expect(screen.queryByRole('button', { name: /light mode/ })).toBeNull();
   const menu = screen.getByRole('button', { name: 'Menu' });
   fireEvent.click(menu);
   expect(menu.getAttribute('aria-expanded')).toBe('true');

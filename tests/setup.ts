@@ -1,6 +1,14 @@
 import { afterEach, beforeEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
+// no app router in jsdom: a router whose push does nothing (tests can mock next/navigation themselves)
+vi.mock('next/navigation', async (original) => ({
+  ...(await original<typeof import('next/navigation')>()),
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn() }),
+}));
+// next/font needs the Next compiler; any font is just empty class names here
+vi.mock('next/font/google', () => ({ Sulphur_Point: () => ({ className: '', variable: '', style: {} }) }));
+
 beforeEach(() => Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn(() => ({ matches: false })),

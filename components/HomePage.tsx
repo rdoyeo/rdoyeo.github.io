@@ -14,24 +14,14 @@
 
 import dynamic from 'next/dynamic';
 import SiteNav from './SiteNav';
-import { useSiteTheme } from '../hooks/useSiteTheme';
 import SiteFooter from './SiteFooter';
-import { siteTheme } from './site-theme';
 
 const MokshaHero = dynamic(() => import('./moksha/MokshaHero'), { ssr: false });
 
 export default function HomePage() {
-  const [light, setLight] = useSiteTheme();
   return (
-    <div
-      data-theme={light ? 'light' : 'dark'}
-      className={[
-        '@container relative h-dvh min-h-[420px] overflow-clip',
-        'font-sans text-base leading-[1.55]',
-        siteTheme,
-      ].join(' ')}
-    >
-      <SiteNav light={light} setLight={setLight} transparent />
+    <div className="@container relative h-dvh min-h-[420px] overflow-clip bg-[var(--ground)] font-sans text-base leading-[1.55] text-[var(--ink)]">
+      <SiteNav transparent />
 
       <main className="absolute inset-0 overflow-hidden bg-[#0c0f13]">
         <h1 className="sr-only">Doyeon</h1>

@@ -62,10 +62,16 @@
 .prose ol { list-style: decimal; }
 .prose [id] { scroll-margin-top: 130px; }
 
-/* archive rows: titles pick up the hero's RGB split on hover */
-.post-row .post-title { transition: color .2s ease, text-shadow .2s ease; }
-.post-row:hover .post-title, .post-row:focus-visible .post-title {
-  color: var(--teal);
-  text-shadow: -2px 0 color-mix(in srgb, var(--crimson) 70%, transparent), 2px 0 color-mix(in srgb, var(--teal) 45%, transparent);
+/* archive rows: on hover a teal bar grows in from the left over a faint teal wash, the title slides
+   after it, and the title and arrow turn teal */
+.post-row { position: relative; transition: background-color .25s ease; }
+.post-row::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--teal); transform: scaleY(0); transition: transform .25s ease;
 }
-@media (prefers-reduced-motion: reduce) { .post-row .post-title { transition: none; } }
+.post-row .post-title { transition: transform .25s ease, color .25s ease; }
+.post-row:hover, .post-row:focus-visible { background: color-mix(in srgb, var(--teal) 7%, transparent); }
+.post-row:hover::before, .post-row:focus-visible::before { transform: scaleY(1); }
+.post-row:hover .post-title, .post-row:focus-visible .post-title { transform: translateX(14px); color: var(--teal); }
+.post-row:hover .post-arrow, .post-row:focus-visible .post-arrow { color: var(--teal); }
+@media (prefers-reduced-motion: reduce) { .post-row, .post-row::before, .post-row .post-title { transition: none; } }

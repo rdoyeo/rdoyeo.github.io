@@ -1,11 +1,14 @@
+'use client';
+
 import { useId } from 'react';
 
 /**
  * The site logo: the glass paw print from the home page scene, drawn flat.
  * Same outline as the 3D paw in components/moksha/Glass.tsx (y flipped for SVG).
  * Tinted with currentColor, so it reads as light glass on dark and dark glass on light.
+ * Decorative unless given a `label`.
  */
-export default function GlassPaw({ className }: { className?: string }) {
+export default function GlassPaw({ className, label }: { className?: string; label?: string }) {
   const id = useId();
   const fill = `${id}-fill`;
   const edge = `${id}-edge`;
@@ -17,7 +20,7 @@ export default function GlassPaw({ className }: { className?: string }) {
   ];
   const shape = { fill: `url(#${fill})`, stroke: `url(#${edge})`, strokeWidth: 0.035 };
   return (
-    <svg viewBox="-0.62 -0.56 1.24 1.12" className={className} role="img" aria-label="Doyeon">
+    <svg viewBox="-0.62 -0.56 1.24 1.12" className={className} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
       <defs>
         <linearGradient id={fill} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="currentColor" stopOpacity="0.32" />

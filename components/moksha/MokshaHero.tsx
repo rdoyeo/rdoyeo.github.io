@@ -23,6 +23,7 @@ import type { CustomMaterial } from './materials';
 import state, { lerp } from './store';
 import { HeroContext, useOverlay } from './hero-context';
 import { sulphur } from './font';
+import { heroOffset } from '@/lib/hero-link';
 
 /** Photos sample with plain linear minification, as in the original. */
 class LinearTextureLoader extends TextureLoader {
@@ -36,6 +37,14 @@ class LinearTextureLoader extends TextureLoader {
 
 /** Bare domains in the project data ('example.com') become absolute links. */
 const toHref = (url: string) => (/^([a-z]+:|\/|#)/i.test(url) ? url : `https://${url}`);
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  );
+}
 
 function ArrowIcon() {
   return (
@@ -54,6 +63,9 @@ const CSS = `
 .moksha .bottom-left.above-footer{padding-bottom:112px}
 .moksha .hit{display:block;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer}
 .moksha .hit:focus-visible{outline:2px solid #2ddab8;outline-offset:6px}
+.moksha .outro-link{color:#fff;text-decoration:underline;text-decoration-color:#545454;text-underline-offset:6px;transition:text-decoration-color .15s,color .15s}
+.moksha .outro-link:hover{color:#2fe8c3;text-decoration-color:#2fe8c3}
+.moksha .outro-link:focus-visible{outline:2px solid #2ddab8;outline-offset:4px;border-radius:2px}
 .moksha .project{display:flex;flex-direction:column;gap:12px}
 .moksha .project-meta{font-family:var(--font-plex),monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .moksha .project-tagline{margin:0;color:#fff;font-size:22px;line-height:1.3}
@@ -122,7 +134,7 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
                   <a href={toHref(project.link)} className="project-button primary">Visit Site <ArrowIcon /></a>
                 )}
                 {project.github && (
-                  <a href={toHref(project.github)} className="project-button secondary">Github <ArrowIcon /></a>
+                  <a href={toHref(project.github)} className="project-button secondary"><GitHubIcon /> GitHub <ArrowIcon /></a>
                 )}
               </div>
             )}
@@ -193,14 +205,14 @@ function Content() {
       ))}
       <Block factor={1.25} offset={8}>
         <Html portal={overlay} style={{ color: 'white' }} className="bottom-left above-footer" position={[-canvasWidth / 2, -canvasHeight / 2, 0]}>
-          {state.outro}
+          <a href={state.outro.href} className="outro-link">{state.outro.text}</a>
         </Html>
       </Block>
     </>
   );
 }
 
-// the footer floats over the always-dark scene, so keep its dark-theme colours in light mode too
+// the footer floats over the scene: its colours match the menu bar's
 const DARK_FOOTER = { '--muted': '#949b95', '--line': '#272c28' } as CSSProperties;
 
 /** `footer` is rendered at the very end of the hero's scroll, over the scene, with no background. */
@@ -209,9 +221,13 @@ export default function MokshaHero({ footer }: { footer?: ReactNode }) {
   const overlay = useRef<HTMLDivElement>(null!);
   const hero = useMemo(() => ({
     overlay,
-    scrollToTop: () => {
+    scrollToOffset: (offset: number) => {
+      const area = scrollArea.current;
+      if (!area) return;
+      // a block at section `offset` sits centred when the scroll is offset × one section's height
+      const top = offset * area.clientHeight * ((state.pages - 1) / (state.sections - 1));
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      scrollArea.current?.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      area.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
     },
   }), []);
   const [ready, setReady] = useState(false);
@@ -220,6 +236,17 @@ export default function MokshaHero({ footer }: { footer?: ReactNode }) {
   useEffect(() => {
     state.top.current = scrollArea.current?.scrollTop ?? 0;
   }, []);
+  // /#projects (the nav's Projects link) and /#project-<n> (search results) scroll to a project,
+  // on arrival and on each click
+  useEffect(() => {
+    const toProjects = () => {
+      const offset = heroOffset(location.hash);
+      if (offset !== null) hero.scrollToOffset(offset);
+    };
+    toProjects();
+    window.addEventListener('hashchange', toProjects);
+    return () => window.removeEventListener('hashchange', toProjects);
+  }, [hero]);
   return (
     <div className={`moksha ${sulphur.className} absolute inset-0 overflow-hidden`}>
       <style>{CSS}</style>

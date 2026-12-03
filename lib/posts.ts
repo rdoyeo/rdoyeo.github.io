@@ -111,6 +111,15 @@ export function postHref(slug: string, lang: Lang): string {
   return lang === DEFAULT_LANG ? `/writing/${slug}` : `/writing/${slug}/${lang}`;
 }
 
+/** the archive filtered to one tag, e.g. /writing?tag=meta or /writing?lang=ko&tag=수학 */
+export function tagHref(lang: Lang, tag?: string): string {
+  const q = new URLSearchParams();
+  if (lang !== DEFAULT_LANG) q.set('lang', lang);
+  if (tag) q.set('tag', tag);
+  const s = q.toString();
+  return s ? `/writing?${s}` : '/writing';
+}
+
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 

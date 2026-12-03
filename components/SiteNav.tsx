@@ -3,12 +3,17 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import PawLogo from './PawLogo';
 import ReadingPaws from './ReadingPaws';
+import SiteSearch from './SiteSearch';
+import CopyEmail from './CopyEmail';
+import { followHeroLink } from '@/lib/hero-link';
 import { useState } from 'react';
-import type { CSSProperties, Dispatch, SetStateAction } from 'react';
+import type { CSSProperties } from 'react';
 const LABEL = 'font-mono text-[12px] leading-4 font-medium tracking-[0.08em] uppercase';
 const NAV = [
+  // the home page's project section; MokshaHero scrolls to it on #projects
+  { href: '/#projects', label: 'Projects' },
+  { href: '/writing', label: 'Writings' },
   { href: '/gallery', label: 'Gallery' },
-  { href: '/writing', label: 'Writing' },
 ];
 
 // the transparent and glass navs sit on the always-dark hero theme, so they keep dark-theme colours
@@ -21,7 +26,7 @@ const DARK_VARS = {
  * `transparent`: floats over the home page's scene with no background.
  * `glass`: sticky and translucent, for pages in the hero's theme (Writing, Gallery).
  */
-export default function SiteNav({ light, setLight, progress = false, transparent = false, glass = false }: { light: boolean; setLight: Dispatch<SetStateAction<boolean>>; progress?: boolean; transparent?: boolean; glass?: boolean }) {
+export default function SiteNav({ progress = false, transparent = false, glass = false }: { progress?: boolean; transparent?: boolean; glass?: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -30,11 +35,11 @@ export default function SiteNav({ light, setLight, progress = false, transparent
       <header
         style={transparent || glass ? DARK_VARS : undefined}
         className={[
-          'top-0 z-20 flex-none border-b border-[var(--line)]',
-          glass ? 'sticky bg-[#0c0f13]/70 backdrop-blur-md'
+          // site-header: on phone widths (collapsed or open) it turns solid black; see globals.css
+          'site-header top-0 z-20 flex-none border-b border-[var(--line)]',
+          glass ? 'sticky bg-black/70 backdrop-blur-md'
             : !transparent ? 'sticky bg-[var(--ground)]'
-            // the open phone menu needs a backing to stay readable over the scene
-            : `absolute inset-x-0 ${menuOpen ? 'bg-[#0c0f13]/85 backdrop-blur-md' : 'bg-transparent'}`,
+            : 'absolute inset-x-0 bg-transparent',
         ].join(' ')}
       >
         <div className="flex min-h-14 flex-wrap items-stretch">
@@ -43,7 +48,7 @@ export default function SiteNav({ light, setLight, progress = false, transparent
             aria-label="Doyeon, home"
             className={`flex min-h-14 items-center border-r border-[var(--line)] px-[clamp(16px,2.4cqw,32px)] no-underline @max-[700px]:min-h-12 ${focusRing}`}
           >
-            <PawLogo dark={!light || transparent || glass} className="size-9 @max-[700px]:size-8" />
+            <PawLogo dark className="size-9 @max-[700px]:size-8" />
           </Link>
 
           <nav
@@ -62,6 +67,7 @@ export default function SiteNav({ light, setLight, progress = false, transparent
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={(e) => { if (followHeroLink(item.href, pathname)) e.preventDefault(); }}
                 aria-current={pathname === item.href || pathname?.startsWith(`${item.href}/`) ? 'page' : undefined}
                 className={[
                   'inline-flex min-h-11 items-center text-[var(--muted)] no-underline transition-colors hover:text-[var(--ink)] aria-[current=page]:text-[var(--ink)]',
@@ -74,23 +80,9 @@ export default function SiteNav({ light, setLight, progress = false, transparent
             ))}
           </nav>
 
-          <button
-            type="button"
-            aria-label="Switch between dark and light mode"
-            onClick={() => setLight((v) => !v)}
+          <SiteSearch
             className={`ml-auto flex min-h-14 cursor-pointer items-center justify-center border-l border-[var(--line)] bg-transparent px-[clamp(16px,2cqw,28px)] text-[var(--muted)] transition-colors hover:bg-[var(--raised)] hover:text-[var(--ink)] @max-[700px]:min-h-12 @max-[700px]:w-12 @max-[700px]:px-0 ${focusRing}`}
-          >
-            {light ? (
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
-              </svg>
-            ) : (
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-              </svg>
-            )}
-          </button>
+          />
 
           <button
             type="button"
@@ -105,18 +97,18 @@ export default function SiteNav({ light, setLight, progress = false, transparent
             </svg>
           </button>
 
-          <Link
-            href="/hello"
-            onClick={closeMenu}
+          <CopyEmail
+            copied="Email copied"
+            onCopied={closeMenu}
             className={[
               LABEL,
-              'doyeon-cta relative z-[1] flex min-h-14 items-center bg-[var(--ink)] px-[clamp(20px,2.4cqw,36px)] text-[var(--ground)] no-underline',
+              'doyeon-cta relative z-[1] flex min-h-14 min-w-[clamp(120px,12cqw,150px)] cursor-pointer items-center justify-center border-0 bg-[var(--ink)] px-[clamp(20px,2.4cqw,36px)] text-[var(--ground)]',
               'focus-visible:outline-2 focus-visible:outline-offset-[-5px] focus-visible:outline-[var(--ground)]',
-              menuOpen ? '@max-[700px]:order-4 @max-[700px]:min-h-12 @max-[700px]:w-full @max-[700px]:justify-center' : '@max-[700px]:hidden',
+              menuOpen ? '@max-[700px]:order-4 @max-[700px]:min-h-12 @max-[700px]:w-full' : '@max-[700px]:hidden',
             ].join(' ')}
           >
-            Say hello
-          </Link>
+            Contact
+          </CopyEmail>
         </div>
         {progress && <ReadingPaws />}
       </header>

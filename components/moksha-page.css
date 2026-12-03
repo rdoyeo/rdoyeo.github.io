@@ -7,30 +7,10 @@
 /* headings default to white; Tailwind colour classes (a later layer) still win */
 @layer base { .moksha-page :is(h1, h2, h3, h4) { font-family: inherit; color: var(--ink); } }
 
-/* the scene's black band, tilted by π/8, fixed behind the page */
-.moksha-stripe {
-  position: fixed; z-index: -1; left: -25%; right: -25%; top: 38%; height: 46vh;
-  background: #000; transform: rotate(22.5deg); pointer-events: none;
-}
-
-/* MOON GET! titles get the hero's RGB-split on hover, like its photos when they scroll */
-.moon-title { display: block; transition: filter .25s ease; }
-a:hover .moon-title, a:focus-visible .moon-title, .moon-title.split {
-  filter: drop-shadow(-3px 0 var(--crimson)) drop-shadow(3px 0 var(--teal));
-}
-
-/* the big faint section numbers the hero puts behind each project */
-.moksha-number {
-  position: absolute; z-index: -1; top: -0.32em; pointer-events: none;
-  color: #1a1e2a; opacity: .7; font-size: clamp(110px, 17cqw, 220px); line-height: 1;
-}
-
 .moksha-label {
   font-family: var(--font-plex), ui-monospace, monospace; font-size: 12px; font-weight: 500;
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
 }
-
-@media (prefers-reduced-motion: reduce) { .moon-title { transition: none; } }
 
 /* long-form text: a touch brighter than the hero's captions, for reading */
 .moksha-page .prose { color: #b9bcc2; }

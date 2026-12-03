@@ -1,9 +1,10 @@
 /**
- * The gallery: your artwork and pictures of your dog.
+ * The gallery: your artwork and pictures of your dog, shown together in one parallax scroll.
  *
- * To post something, put the image in public/gallery/art/ or public/gallery/dog/ and add a
- * record to the matching list below, newest first. width and height are the image's real
- * pixel size (they keep the layout steady while it loads); title, date and caption are optional.
+ * To post something, put the image in public/gallery/ (art/ and dog/ are there to keep things
+ * tidy) and add a record below, newest first. width and height are the image's real pixel size;
+ * title, date and caption are optional notes for yourself. The gallery repeats the list as
+ * needed to fill its columns, so a few pictures are enough.
  */
 
 export type GalleryItem = {
@@ -18,21 +19,11 @@ export type GalleryItem = {
   caption?: string;
 };
 
-export type GallerySection = { id: string; title: string; empty: string; items: GalleryItem[] };
-
-export const GALLERY: GallerySection[] = [
-  {
-    id: 'art',
-    title: 'Artwork',
-    empty: 'Artwork coming soon.',
-    items: [],
-  },
-  {
-    id: 'dog',
-    title: 'My dog',
-    empty: 'Dog pictures coming soon.',
-    items: [
-      { src: '/gallery/dog/dog-ascii.png', alt: 'My dog, drawn in ASCII characters', width: 1024, height: 1024, title: 'In ASCII' },
-    ],
-  },
+export const GALLERY: GalleryItem[] = [
+  { src: '/gallery/art/falling-angel.jpg', alt: 'Pen drawing on grid paper: a winged figure falling, feathers coming loose around it', width: 1541, height: 2000, title: 'Falling' },
+  { src: '/gallery/dog/bone.jpg', alt: 'My dog, a white poodle, biting a big bone someone is holding out', width: 1125, height: 2000 },
+  { src: '/gallery/art/fallen-angel.jpg', alt: 'Pen drawing on grid paper: a curly-haired winged figure crouched over a fallen one, staring out', width: 2000, height: 1342, title: 'Fallen' },
+  { src: '/gallery/dog/splash.jpg', alt: 'My dog in a blue paddling pool, eyes shut against a splash of water', width: 1324, height: 1752 },
+  { src: '/gallery/art/keyboard.jpg', alt: 'My mechanical keyboard: white and grey Mandalorian keycaps with rust-red arrow keys', width: 2000, height: 1500, title: 'Keyboard' },
+  { src: '/gallery/dog/dog-ascii.png', alt: 'My dog, drawn in ASCII characters', width: 1024, height: 1024, title: 'In ASCII' },
 ];
