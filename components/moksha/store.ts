@@ -18,9 +18,9 @@ const state = {
   intro: ['There is my dog.', 'And then everything else.'],
   outro: { text: 'Back to the dog.', href: '/gallery' },
   // the big 3D words after the projects, linking to the writing page
-  // a square-ish block: four lines measured in the MOON GET! face to within 2% of each other's
-  // width; 3 line gaps + a cap height make it about 10% taller than wide
-  writing: { text: 'notes\nmade\non his\ncouch', href: '/writing/', label: 'Writing: notes made on his couch' },
+  // a square block: four lines measured in the MOON GET! face to within 4% of each other's width
+  // (the double space widens "as he" to match), and as tall (3 line gaps + a cap height) as wide
+  writing: { text: 'words\ntyped\nas  he\ndozed', href: '/writing/', label: 'Writing: words typed as he dozed' },
   font: `${ASSETS}/moonget-heavy.typeface.json`,
   diamond: `${ASSETS}/diamond.glb`,
   // one section per project (content/projects.ts), with the original's parallax speeds
