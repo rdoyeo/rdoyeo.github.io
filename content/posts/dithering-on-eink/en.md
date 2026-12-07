@@ -2,7 +2,7 @@
 title: How dithering works on e-ink devices
 date: 2026-12-05
 tags: [graphics, hardware, mathematics]
-draft: true
+draft: false
 ---
 
 [Opening hook: an e-ink screen might show only 16 shades of grey, or just black and white, yet photos still look like photos. One or two sentences.]

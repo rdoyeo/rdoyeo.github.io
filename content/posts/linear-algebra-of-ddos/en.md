@@ -2,7 +2,7 @@
 title: The linear algebra of a DDoS attack
 date: 2025-04-02
 tags: [mathematics, linear algebra, security]
-draft: true
+draft: false
 ---
 
 [Opening hook: a DDoS attack looks like chaos, but in the right coordinates it's a vector pointing somewhere it shouldn't. One or two sentences.]

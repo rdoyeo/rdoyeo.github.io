@@ -2,7 +2,7 @@
 title: Detecting toxicity on Arch Linux
 date: 2025-04-10
 tags: [machine learning, linux, nlp]
-draft: true
+draft: false
 ---
 
 [Opening hook: what you noticed, and why it was worth building something for. One or two sentences.]

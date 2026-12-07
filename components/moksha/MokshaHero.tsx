@@ -236,7 +236,7 @@ export default function MokshaHero({ footer }: { footer?: ReactNode }) {
         </HeroContext.Provider>
       </Canvas>
       {!ready && (
-        <p className="absolute top-1/2 left-1/2 m-0 -translate-x-1/2 -translate-y-1/2" role="status">Loading...</p>
+        <p className="absolute top-1/2 left-1/2 m-0 -translate-x-1/2 -translate-y-1/2 font-serif" role="status">Loading...</p>
       )}
       <div ref={scrollArea} onScroll={onScroll} className="absolute inset-0 overflow-auto overscroll-contain">
         <h2 className="sr-only">Projects</h2>

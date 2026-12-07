@@ -2,7 +2,7 @@
 title: Reconstructing 3D wireframes from a single isometric image
 date: 2026-12-07
 tags: [computer vision, geometry, linear algebra]
-draft: true
+draft: false
 ---
 
 [Opening hook: an engineering drawing is a 3D object flattened onto paper, and a person can see the shape at a glance. Can a program? One or two sentences.]
