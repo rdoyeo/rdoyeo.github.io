@@ -16,6 +16,7 @@ export class CustomMaterial extends ShaderMaterial {
       }`,
       fragmentShader: `uniform sampler2D tex;
       uniform float hasTexture;
+      uniform float invert;
       uniform float shift;
       uniform float scale;
       uniform vec3 color;
@@ -28,12 +29,16 @@ export class CustomMaterial extends ShaderMaterial {
         vec4 cr = texture2D(tex, p + offset);
         vec4 cga = texture2D(tex, p);
         vec4 cb = texture2D(tex, p - offset);
-        if (hasTexture == 1.0) gl_FragColor = vec4(cr.r, cga.g, cb.b, cga.a);
+        vec3 photo = vec3(cr.r, cga.g, cb.b);
+        // in light mode the whole page is inverted (globals.css); pre-invert photos so they come out true
+        if (invert == 1.0) photo = 1.0 - photo;
+        if (hasTexture == 1.0) gl_FragColor = vec4(photo, cga.a);
         else gl_FragColor = vec4(color, opacity);
       }`,
       uniforms: {
         tex: { value: null },
         hasTexture: { value: 0 },
+        invert: { value: 0 },
         scale: { value: 0 },
         shift: { value: 0 },
         opacity: { value: 1 },
@@ -53,6 +58,9 @@ export class CustomMaterial extends ShaderMaterial {
     this.uniforms.tex.value = value;
   }
   get map(): Texture | null { return this.uniforms.tex.value; }
+
+  set invert(value: boolean) { this.uniforms.invert.value = value ? 1 : 0; }
+  get invert(): boolean { return this.uniforms.invert.value === 1; }
 
   get color(): Color { return this.uniforms.color.value; }
 }

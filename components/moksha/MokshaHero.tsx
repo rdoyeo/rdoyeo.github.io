@@ -69,7 +69,7 @@ const CSS = `
 .moksha .project{display:flex;flex-direction:column;gap:14px;font-family:var(--font-eb-garamond),Georgia,serif;font-size:20px;line-height:1.5;color:#c9ccd1}
 .moksha .project-name{margin:0;font-family:var(--font-eb-garamond),Georgia,serif;font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:-.01em;color:#fff;transform:translateY(-100%)}
 .moksha .project-meta{font-family:var(--font-plex),monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8b8b8b}
-.moksha .project-tagline{margin:0;color:#fff;font-size:26px;font-weight:400;line-height:1.25}
+.moksha .project-tagline{margin:0;font-family:var(--font-eb-garamond),Georgia,serif;color:#fff;font-size:26px;font-weight:400;line-height:1.25}
 .moksha .project p{margin:0}
 .moksha .project a{color:#fb7e56;text-decoration:none}
 .moksha .project a:hover{text-decoration:underline;text-underline-offset:4px}

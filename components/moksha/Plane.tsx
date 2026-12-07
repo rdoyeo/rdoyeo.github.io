@@ -23,6 +23,7 @@ export default function Plane({ color = 'white', shift = 1, opacity = 1, args, m
     material.current.scale = lerp(material.current.scale, offsetFactor - top.current / ((pages - 1) * viewportHeight), 0.1);
     material.current.shift = lerp(material.current.shift, ((top.current - last.current) / shift) * 1.5, 0.1);
     last.current = top.current;
+    material.current.invert = document.documentElement.getAttribute('data-mode') === 'light';
   });
   return (
     <mesh ref={ref} {...props}>

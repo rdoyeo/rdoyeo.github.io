@@ -4,7 +4,7 @@
  * The menu bar's light/dark switch. Light mode is the dark site with every colour inverted
  * (globals.css: a filter on <html>), so purple turns green and black turns white — the home
  * page's halftone included. Photos are inverted back to their own colours.
- * The choice is kept in localStorage and applied before paint by the script in app/layout.tsx.
+ * Light is the default; a switch to dark is kept in localStorage and applied before paint by the script in app/layout.tsx.
  */
 
 import { useLayoutEffect, useSyncExternalStore } from 'react';
@@ -41,11 +41,11 @@ function MoonIcon() {
 }
 
 export default function ThemeToggle({ className }: { className?: string }) {
-  const light = useSyncExternalStore(onModeChange, isLight, () => false);
+  const light = useSyncExternalStore(onModeChange, isLight, () => true);
 
-  // in development React's remount clears the attribute the head script set; put it back before paint
+  // in development React's remount resets <html> to its rendered (light) attributes; restore a saved dark before paint
   useLayoutEffect(() => {
-    try { if (localStorage.getItem(MODE_KEY) === 'light') document.documentElement.setAttribute('data-mode', 'light'); } catch {}
+    try { if (localStorage.getItem(MODE_KEY) === 'dark') document.documentElement.removeAttribute('data-mode'); } catch {}
   }, []);
 
   return (

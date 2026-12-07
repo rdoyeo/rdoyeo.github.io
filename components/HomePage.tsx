@@ -21,8 +21,8 @@ export default function HomePage({ latest }: { latest: Post | null }) {
           <div className={`${WIDTH} flex flex-col gap-5 pb-[clamp(36px,6cqw,64px)]`}>
             <h1 className="m-0 text-[clamp(52px,9cqw,92px)] leading-none font-normal tracking-[-0.01em] text-white">Doyeon Kim</h1>
             <p className="m-0 max-w-[34ch] text-[clamp(20px,2.4cqw,23px)] leading-[1.45] text-[#c9ccd1]">
-              I study <span className="text-white">mathematics and history</span> at Grinnell, build software for
-              engineers, and write about whatever I can&apos;t stop thinking about. <em>And then there&apos;s my dog.</em>
+              A mathematics student and a software engineer. I build systems where{' '}
+              <span className="text-white">AI, cybersecurity, and engineering</span> meet.
             </p>
             <p className={`${SMALL} m-0 flex gap-5 text-[var(--muted)]`}>
               <span><span aria-hidden="true" className="text-[var(--accent)]">● </span>Grinnell, IA</span>

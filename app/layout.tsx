@@ -21,5 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-theme="dark" style={{ colorScheme: 'dark' }} className={cn("font-sans", geist.variable)} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} /></head><body className={`${sans.variable} ${mono.variable} ${headings.variable} ${serif.variable} ${koreanSerif.variable} ${koreanSans.variable} antialiased`}>{children}</body></html>;
+  return <html lang="en" data-theme="dark" data-mode="light" style={{ colorScheme: 'dark' }} className={cn("font-sans", geist.variable)} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} /></head><body className={`${sans.variable} ${mono.variable} ${headings.variable} ${serif.variable} ${koreanSerif.variable} ${koreanSans.variable} antialiased`}>{children}</body></html>;
 }
