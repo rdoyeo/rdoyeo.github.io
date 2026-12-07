@@ -2,7 +2,7 @@
 
 /**
  * The menu bar's search: a button (or ⌘K / Ctrl+K, or /) that opens a dialog searching posts
- * in both languages and projects, in the menu bar's translucent glass. The index is /search.json, built from
+ * in both languages and projects, in translucent glass (dark, or light in light mode: see .site-search in globals.css). The index is /search.json, built from
  * the content at build time (lib/search.ts) and fetched the first time the dialog opens.
  * ↑ ↓ move between results, Enter opens one, Escape closes.
  */
@@ -143,17 +143,17 @@ export default function SiteSearch({ className }: { className?: string }) {
           ref={dialogRef}
           aria-label="Search the site"
           onCancel={(e) => { e.preventDefault(); close(); }}
-          className="fixed inset-0 z-50 m-0 box-border flex h-dvh max-h-none w-full max-w-none items-start justify-center border-0 bg-transparent p-[clamp(12px,4vw,48px)] pt-[clamp(56px,12vh,140px)] text-[var(--ink)]"
+          className="site-search fixed inset-0 z-50 m-0 box-border flex h-dvh max-h-none w-full max-w-none items-start justify-center border-0 bg-transparent p-[clamp(12px,4vw,48px)] pt-[clamp(56px,12vh,140px)] font-serif text-[var(--search-ink)]"
         >
           <button
             type="button"
             aria-label="Close search"
             tabIndex={-1}
             onClick={close}
-            className="absolute inset-0 h-full w-full cursor-default border-0 bg-black/30 p-0 backdrop-blur-[2px]"
+            className="absolute inset-0 h-full w-full cursor-default border-0 bg-[var(--search-scrim)] p-0 backdrop-blur-[2px]"
           />
-          <div className="relative flex max-h-full w-[min(640px,100%)] flex-col overflow-hidden rounded-xl border border-white/10 bg-black/55 shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150">
-            <div className="flex items-center gap-3 border-b border-white/10 px-4 text-[#8b8b8b]">
+          <div className="relative flex max-h-full w-[min(640px,100%)] flex-col overflow-hidden rounded-xl border border-[var(--search-line)] bg-[var(--search-glass)] shadow-[var(--search-shadow)] backdrop-blur-xl backdrop-saturate-150">
+            <div className="flex items-center gap-3 border-b border-[var(--search-line)] px-4 text-[var(--search-muted)]">
               <SearchIcon />
               <input
                 ref={inputRef}
@@ -170,9 +170,9 @@ export default function SiteSearch({ className }: { className?: string }) {
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setActive(0); }}
                 onKeyDown={onKeyDown}
-                className="min-h-14 min-w-0 flex-auto border-0 bg-transparent p-0 font-[inherit] text-[17px] text-white placeholder:text-white/35 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="min-h-14 min-w-0 flex-auto border-0 bg-transparent p-0 font-[inherit] text-[19px] text-[var(--search-ink)] placeholder:text-[var(--search-faint)] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
-              <kbd className="hidden rounded border border-white/15 px-1.5 py-0.5 font-mono text-[11px] text-[#8b8b8b] sm:inline">esc</kbd>
+              <kbd className="hidden rounded border border-[var(--search-line)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--search-muted)] sm:inline">esc</kbd>
             </div>
 
             <ul id={listId} role="listbox" aria-label="Results" className="m-0 flex list-none flex-col overflow-y-auto p-2 empty:hidden">
@@ -187,22 +187,22 @@ export default function SiteSearch({ className }: { className?: string }) {
                     lang={r.lang}
                     onMouseMove={() => setActive(i)}
                     onClick={() => go(r)}
-                    className="group flex cursor-pointer items-baseline gap-4 rounded-lg px-3 py-2.5 aria-selected:bg-white/[0.07]"
+                    className="group flex cursor-pointer items-baseline gap-4 rounded-lg px-3 py-2.5 aria-selected:bg-[var(--search-hover)]"
                   >
-                    <span className="w-[64px] flex-none font-mono text-[11px] tracking-[0.08em] text-[#8b8b8b] uppercase">{r.kind}</span>
+                    <span className="w-[64px] flex-none font-mono text-[11px] tracking-[0.08em] text-[var(--search-muted)] uppercase">{r.kind}</span>
                     <span className="flex min-w-0 flex-auto flex-col gap-0.5">
-                      <span className="truncate text-[16px] text-white group-aria-selected:text-[var(--accent)]">{r.title}</span>
-                      <span className="truncate text-[13px] text-[#8b8b8b]">{more || r.detail}</span>
+                      <span className="truncate text-[18px] text-[var(--search-ink)] group-aria-selected:text-[var(--search-accent)]">{r.title}</span>
+                      <span className="truncate text-[14px] text-[var(--search-muted)]">{more || r.detail}</span>
                     </span>
-                    <span aria-hidden="true" className="flex-none text-[#8b8b8b] opacity-0 group-aria-selected:opacity-100">↵</span>
+                    <span aria-hidden="true" className="flex-none text-[var(--search-muted)] opacity-0 group-aria-selected:opacity-100">↵</span>
                   </li>
                 );
               })}
             </ul>
 
-            <p role="status" className="m-0 border-t border-white/10 px-4 py-2.5 font-mono text-[11px] tracking-[0.06em] text-[#8b8b8b]">
+            <p role="status" className="m-0 border-t border-[var(--search-line)] px-4 py-2.5 text-[13px] text-[var(--search-muted)]">
               {status}
-              <span className="float-right hidden sm:inline" aria-hidden="true">↑↓ move · ↵ open</span>
+              <span className="float-right hidden font-mono text-[11px] tracking-[0.06em] sm:inline" aria-hidden="true">↑↓ move · ↵ open</span>
             </p>
           </div>
         </dialog>
