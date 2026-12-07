@@ -5,8 +5,8 @@
  * https://github.com/pmndrs/examples/tree/8cbb7f6d04bdd844221af4ebef55b75ccb8b6184/examples/moksha
  *
  * An orthographic three.js scene of parallax blocks (3D text, photos with an RGB-split
- * wobble, black stripes, a refractive diamond and glass paw prints) driven by a native scroll
- * area laid over the canvas. Each section after the title is a project from content/projects.ts.
+ * wobble and glass paw prints) driven by a native scroll
+ * area laid over the canvas, on black. Each section is a project from content/projects.ts.
  * It fills its positioned parent and scrolls inside it, so the menu bar stays put.
  * Copy lives in ./store.ts; images, font and model in /public/moksha.
  */
@@ -15,7 +15,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type CSSPr
 import { Canvas, useFrame, useLoader } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { LinearFilter, TextureLoader, type Mesh, type Texture } from 'three';
-import { Text, MultilineText } from './Text';
+import { Text } from './Text';
 import Glass from './Glass';
 import Plane from './Plane';
 import { Block, useBlock } from './blocks';
@@ -55,17 +55,17 @@ function ArrowIcon() {
 }
 
 const CSS = `
-.moksha{background:#0c0f13;color:#8b8b8b;font-size:18px;line-height:1.5}
-.moksha ::selection{background:#2ddab8;color:#fff}
+.moksha{background:#000;color:#8b8b8b;font-size:18px;line-height:1.5}
+.moksha ::selection{background:#e8693f;color:#fff}
 .moksha canvas{display:block}
 .moksha .bottom-left{padding:24px;white-space:nowrap;transform:translate3d(0,-100%,0)!important}
 @media (min-width:53em){.moksha .bottom-left{padding:0 0 32px 60px}}
 .moksha .bottom-left.above-footer{padding-bottom:112px}
 .moksha .hit{display:block;padding:0;border:0;border-radius:12px;background:transparent;cursor:pointer}
-.moksha .hit:focus-visible{outline:2px solid #2ddab8;outline-offset:6px}
+.moksha .hit:focus-visible{outline:2px solid #e8693f;outline-offset:6px}
 .moksha .outro-link{color:#fff;text-decoration:underline;text-decoration-color:#545454;text-underline-offset:6px;transition:text-decoration-color .15s,color .15s}
-.moksha .outro-link:hover{color:#2fe8c3;text-decoration-color:#2fe8c3}
-.moksha .outro-link:focus-visible{outline:2px solid #2ddab8;outline-offset:4px;border-radius:2px}
+.moksha .outro-link:hover{color:#fb7e56;text-decoration-color:#fb7e56}
+.moksha .outro-link:focus-visible{outline:2px solid #e8693f;outline-offset:4px;border-radius:2px}
 .moksha .project{display:flex;flex-direction:column;gap:12px}
 .moksha .project-meta{font-family:var(--font-plex),monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .moksha .project-tagline{margin:0;color:#fff;font-size:22px;line-height:1.3}
@@ -78,7 +78,7 @@ const CSS = `
 .moksha .project .project-button.primary:hover{background:#8b8b8b;border-color:#8b8b8b}
 .moksha .project .project-button.secondary{background:transparent;color:#fff;border-color:#545454}
 .moksha .project .project-button.secondary:hover{border-color:#fff}
-.moksha .project a:focus-visible{outline:2px solid #2ddab8;outline-offset:3px}
+.moksha .project a:focus-visible{outline:2px solid #e8693f;outline-offset:3px}
 `;
 
 /** A dark veil that fades out once everything has loaded. */
@@ -89,7 +89,7 @@ function Startup({ onReady }: { onReady: () => void }) {
     const material = ref.current.material as CustomMaterial;
     material.opacity = lerp(material.opacity, 0, 0.025);
   });
-  return <Plane ref={ref} color="#0e0e0f" position={[0, 0, 200]} scale={[100, 100, 1]} />;
+  return <Plane ref={ref} color="#000" position={[0, 0, 200]} scale={[100, 100, 1]} />;
 }
 
 type ParagraphProps = Omit<(typeof state.paragraphs)[number], 'image'> & { image: Texture; index: number };
@@ -102,7 +102,7 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
   const alignRight = (canvasWidth - w * size - margin) / 2;
   const pixelWidth = w * state.zoom * size;
   const left = !(index % 2);
-  const color = index % 2 ? '#D40749' : '#2FE8C3';
+  const color = index % 2 ? '#D40749' : '#FB7E56';
   return (
     <Block factor={factor} offset={offset}>
       <group position={[left ? -alignRight : alignRight, 0, 0]}>
@@ -124,7 +124,7 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
             <h3 className="project-tagline">{project.tagline}</h3>
             <p>
               {project.desc[0]}
-              <a href={toHref(project.descLink ?? '#')}>{project.desc[1]}</a>
+              {project.descLink ? <a href={toHref(project.descLink)}>{project.desc[1]}</a> : project.desc[1]}
               {project.desc[2]}
             </p>
             <p><span className="project-meta">Stack</span> {project.stack}</p>
@@ -167,47 +167,20 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
 
 function Content() {
   const images = useLoader(LinearTextureLoader, state.paragraphs.map(({ image }) => image));
-  const { contentMaxWidth: w, canvasWidth, canvasHeight, mobile } = useBlock();
+  const { canvasWidth, canvasHeight } = useBlock();
   const overlay = useOverlay();
   return (
     <>
-      <Block factor={1} offset={0}>
-        <Block factor={1.2}>
-          <Text left size={w * 0.15} position={[-w / 3.2, 0.5, -1]} color="#d40749">
-            {state.title}
-          </Text>
-        </Block>
-        <Block factor={1.0}>
-          <Html portal={overlay} className="bottom-left" style={{ color: 'white' }} position={[-canvasWidth / 2, -canvasHeight / 2, 0]}>
-            {state.intro[0]}{mobile ? <br /> : ' '}{state.intro[1]}
-          </Html>
-        </Block>
-      </Block>
-      <Block factor={1.2} offset={5.7}>
-        <MultilineText
-          top
-          left
-          size={w * 0.15}
-          lineHeight={w / 5}
-          position={[-w / 3.5, 0, -1]}
-          color="#2fe8c3"
-          text={state.writing.text}
-          link={{ href: state.writing.href, label: state.writing.label }}
-        />
-      </Block>
       {state.paragraphs.map((props, index) => (
         <Paragraph key={index} index={index} {...props} image={images[index]} />
       ))}
-      {state.stripes.map(({ offset, color, height }, index) => (
-        <Block key={index} factor={-1.5} offset={offset}>
-          <Plane args={[50, height, 32, 32]} shift={-4} color={color} rotation={[0, 0, Math.PI / 8]} position={[0, 0, -10]} />
+      {state.outro.show && (
+        <Block factor={1.25} offset={6}>
+          <Html portal={overlay} style={{ color: 'white' }} className="bottom-left above-footer" position={[-canvasWidth / 2, -canvasHeight / 2, 0]}>
+            <a href={state.outro.href} className="outro-link">{state.outro.text}</a>
+          </Html>
         </Block>
-      ))}
-      <Block factor={1.25} offset={8}>
-        <Html portal={overlay} style={{ color: 'white' }} className="bottom-left above-footer" position={[-canvasWidth / 2, -canvasHeight / 2, 0]}>
-          <a href={state.outro.href} className="outro-link">{state.outro.text}</a>
-        </Html>
-      </Block>
+      )}
     </>
   );
 }
@@ -236,7 +209,7 @@ export default function MokshaHero({ footer }: { footer?: ReactNode }) {
   useEffect(() => {
     state.top.current = scrollArea.current?.scrollTop ?? 0;
   }, []);
-  // /#projects (the nav's Projects link) and /#project-<n> (search results) scroll to a project,
+  // /projects#projects and /projects#project-<n> (search results) scroll to a project,
   // on arrival and on each click
   useEffect(() => {
     const toProjects = () => {

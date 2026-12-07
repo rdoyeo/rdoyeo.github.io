@@ -10,7 +10,9 @@ import '../writing.css';
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  const params = getAllPosts().map((p) => ({ slug: p.slug }));
+  // a static export fails on an empty list (e.g. every post is a draft): render one 404 instead
+  return params.length ? params : [{ slug: '_none' }];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

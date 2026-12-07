@@ -10,9 +10,9 @@ import { makePawGeometry } from '../paw-geometry';
 import { useHero } from './hero-context';
 
 const dummy = new Object3D();
-// the hero background (#0c0f13) as raw output values: the canvas is `linear`, so no conversion.
+// the hero background (black) as raw output values: the canvas is `linear`, so no conversion.
 // Clearing the env pass to this, not transparent black, lets empty space refract as clear glass.
-const BACKGROUND = new Color().setRGB(0x0c / 255, 0x0f / 255, 0x13 / 255, LinearSRGBColorSpace);
+const BACKGROUND = new Color().setRGB(0, 0, 0, LinearSRGBColorSpace);
 
 type Placed = { x: number; offset: number; factor: number; pos: { y: number; set(x: number, y: number, z: number): unknown } };
 

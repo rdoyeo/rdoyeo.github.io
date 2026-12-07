@@ -6,7 +6,7 @@ export type Hero = {
    * links can be clicked while wheel and touch scrolling still reach the scroll area.
    */
   overlay: RefObject<HTMLDivElement>;
-  /** smoothly scroll the hero to a section offset (0 is the title, 1 the first project …) */
+  /** smoothly scroll the hero to a section offset (0 is the first project, 1 the second …) */
   scrollToOffset: (offset: number) => void;
 };
 

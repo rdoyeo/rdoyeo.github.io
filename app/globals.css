@@ -98,9 +98,8 @@ html { scroll-behavior: smooth; }
   --image-border: #3f3f3f;
   --ink: #e9ede8;
   --muted: oklch(0.97 0 0);
-  --green: #5bd684;
-  --green-deep: #1d9d54;
-  --green-text: #5bd684;
+  /* the accent: the orange of the sunset in the home page's hero */
+  --accent: #fb7e56;
   --project-surface: var(--surface);
   --terminal-accent: #B4D4CF;
   --terminal-background: #0D0F0E;
@@ -144,7 +143,7 @@ body { background: var(--ground); color: var(--ink); }
     background: #000;
     backdrop-filter: none;
     --ground: #000; --raised: #1a1e1b; --line: #272c28;
-    --ink: #e9ede8; --muted: #949b95; --green-text: #5bd684;
+    --ink: #e9ede8; --muted: #949b95; --accent: #fb7e56;
   }
 }
 

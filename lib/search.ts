@@ -42,7 +42,7 @@ export function searchIndex(): SearchEntry[] {
     }
   }
   PROJECTS.forEach((p, i) => entries.push({
-    kind: 'Project', title: p.name, href: `/#project-${i + 1}`,
+    kind: 'Project', title: p.name, href: `/projects#project-${i + 1}`,
     detail: `${p.status} · ${p.date}`,
     text: `${p.tagline} ${p.desc.join('')} ${p.stack}`,
   }));

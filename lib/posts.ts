@@ -3,15 +3,15 @@
  *
  * Each post is a folder named after its URL slug, holding one Markdown file per language:
  *
- *   content/posts/how-math-looks/en.md
- *   content/posts/how-math-looks/ko.md   (optional: a translation)
+ *   content/posts/linear-algebra-of-ddos/en.md
+ *   content/posts/linear-algebra-of-ddos/ko.md   (optional: a translation)
  *
  * Each file starts with front matter:
  *
  *   ---
- *   title: How math looks on this blog
- *   date: 2026-11-20
- *   tags: [mathematics, meta]
+ *   title: The linear algebra of a DDoS attack
+ *   date: 2025-04-02
+ *   tags: [mathematics, linear algebra, security]
  *   draft: false            # optional; drafts are hidden
  *   ---
  */
@@ -25,7 +25,8 @@ export type Lang = (typeof LANGS)[number];
 /** the language a post opens in at /writing/<slug>; the other one lives at /writing/<slug>/<lang> */
 export const DEFAULT_LANG: Lang = 'en';
 
-const POSTS_DIR = path.join(process.cwd(), 'content', 'posts');
+// POSTS_DIR is set only by the tests, which read sample posts from tests/fixtures/posts
+const POSTS_DIR = process.env.POSTS_DIR ?? path.join(process.cwd(), 'content', 'posts');
 
 export type PostVersion = {
   slug: string;
@@ -126,11 +127,6 @@ const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 export function formatDate(date: string, lang: Lang): string {
   const [y, m, d] = date.split('-').map(Number);
   return lang === 'ko' ? `${y}년 ${m}월 ${d}일` : `${String(d).padStart(2, '0')} ${MON[m - 1].toUpperCase()} ${y}`;
-}
-
-export function formatDay(date: string, lang: Lang): string {
-  const [, m, d] = date.split('-').map(Number);
-  return lang === 'ko' ? `${m}월 ${d}일` : `${String(d).padStart(2, '0')} ${MON[m - 1].toUpperCase()}`;
 }
 
 export function formatMonth(date: string, lang: Lang): string {

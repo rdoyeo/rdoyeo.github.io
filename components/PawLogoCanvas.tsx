@@ -9,7 +9,7 @@ import { makePawGeometry } from './paw-geometry';
  * Clear glass, like the paw prints in the hero: the body is see-through (the page behind
  * shows through the transparent canvas) and only the surface catches light — bright rims
  * where it turns away from you, and reflections of a studio lit in the site's colours
- * (white overhead, the hero's teal and crimson to the sides). Output is premultiplied, so
+ * (white overhead, the hero's orange and crimson to the sides). Output is premultiplied, so
  * reflections add light over whatever is behind instead of covering it.
  */
 class GlassMaterial extends ShaderMaterial {
@@ -40,10 +40,10 @@ class GlassMaterial extends ShaderMaterial {
           vec3 r = reflect(-v, n);
           float fresnel = pow(1.0 - abs(dot(n, v)), 2.5);
           float white = lobe(r, vec3(0.0, 1.0, 0.35), 10.0) * 1.4 + lobe(r, vec3(-0.6, 0.3, 0.75), 40.0) * 2.0;
-          float teal = lobe(r, vec3(1.0, -0.15, 0.3), 18.0);
+          float orange = lobe(r, vec3(1.0, -0.15, 0.3), 18.0);
           float crimson = lobe(r, vec3(-1.0, -0.3, -0.1), 18.0);
           vec3 light = tint * (white + fresnel * 0.85)
-            + vec3(0.18, 0.91, 0.76) * teal * 0.6
+            + vec3(0.98, 0.49, 0.34) * orange * 0.6
             + vec3(0.83, 0.03, 0.29) * crimson * 0.6;
           float cover = clamp(max(max(light.r, light.g), light.b) * 0.8 + fresnel * 0.4 + 0.04, 0.0, 1.0);
           // on a dark page the glass adds light; on a light one its edges darken instead

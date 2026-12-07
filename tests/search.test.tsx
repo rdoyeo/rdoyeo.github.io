@@ -12,7 +12,7 @@ afterEach(() => { vi.unstubAllGlobals(); push.mockReset(); });
 it('indexes only posts, in both languages, and projects', () => {
   const index = searchIndex();
   expect(index.some((e) => e.kind === 'Post' && e.lang === 'ko')).toBe(true);
-  expect(index.some((e) => e.kind === 'Project' && e.href === '/#project-1')).toBe(true);
+  expect(index.some((e) => e.kind === 'Project' && e.href === '/projects#project-1')).toBe(true);
   expect(index.every((e) => e.kind === 'Post' || e.kind === 'Project')).toBe(true);
   expect(search(index, 'cantor')[0].href).toBe('/writing/how-math-looks');
   expect(search(index, '칸토어')[0].href).toBe('/writing/how-math-looks/ko');

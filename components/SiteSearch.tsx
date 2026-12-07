@@ -191,7 +191,7 @@ export default function SiteSearch({ className }: { className?: string }) {
                   >
                     <span className="w-[64px] flex-none font-mono text-[11px] tracking-[0.08em] text-[#8b8b8b] uppercase">{r.kind}</span>
                     <span className="flex min-w-0 flex-auto flex-col gap-0.5">
-                      <span className="truncate text-[16px] text-white group-aria-selected:text-[#2fe8c3]">{r.title}</span>
+                      <span className="truncate text-[16px] text-white group-aria-selected:text-[var(--accent)]">{r.title}</span>
                       <span className="truncate text-[13px] text-[#8b8b8b]">{more || r.detail}</span>
                     </span>
                     <span aria-hidden="true" className="flex-none text-[#8b8b8b] opacity-0 group-aria-selected:opacity-100">↵</span>

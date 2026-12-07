@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { useFrame, useLoader, type ThreeElements } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { Color, Vector3, type ColorRepresentation } from 'three';
@@ -95,26 +95,4 @@ export function Text({
       )}
     </group>
   );
-}
-
-type MultilineTextProps = Omit<TextProps, 'children' | 'position' | 'link'> & {
-  text: string;
-  lineHeight?: number;
-  position?: [number, number, number];
-  /** link every line to one place; they light up together */
-  link?: { href: string; label: string };
-};
-
-export function MultilineText({ text, lineHeight = 1, position = [0, 0, 0], link, ...props }: MultilineTextProps) {
-  const [hovered, setHovered] = useState(false);
-  return text.split('\n').map((line, index) => (
-    <Text
-      key={index}
-      {...props}
-      position={[position[0], position[1] - index * lineHeight, position[2]]}
-      link={link && { ...link, repeat: index > 0, hovered, onHover: setHovered }}
-    >
-      {line}
-    </Text>
-  ));
 }

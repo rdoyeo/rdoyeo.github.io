@@ -14,7 +14,7 @@ export type Shot = { src: string; alt: string; caption: string };
 
 const MONO = 'font-mono';
 const BTN =
-  'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[var(--line-strong)] bg-[var(--surface)] p-0 text-[var(--ink)] transition-colors hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-text)]';
+  'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-[var(--line-strong)] bg-[var(--surface)] p-0 text-[var(--ink)] transition-colors hover:border-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 const ZOOM = 2.5;
 
 function Icon({ d }: { d: string }) {

@@ -57,7 +57,7 @@ function Column({ items, y, onOpen }: { items: ReturnType<typeof layout>[number]
           aria-label={repeat ? undefined : `Enlarge: ${image.alt}`}
           aria-hidden={repeat || undefined}
           tabIndex={repeat ? -1 : undefined}
-          className="group block cursor-zoom-in overflow-hidden rounded-lg border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--teal)]"
+          className="group block cursor-zoom-in overflow-hidden rounded-lg border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
           <img
             src={image.src}

@@ -130,13 +130,13 @@ export class RefractionMaterial extends ShaderMaterial {
       float lobe(vec3 r, vec3 dir, float sharpness) {
         return pow(max(dot(r, normalize(dir)), 0.0), sharpness);
       }
-      // the nav logo's look: a bright rim, white highlights and teal and crimson glints
+      // the nav logo's look: a bright rim, white highlights and orange and crimson glints
       vec3 luminate(vec3 n) {
         vec3 r = reflect(vec3(0.0, 0.0, -1.0), n);
         float rim = pow(1.0 - abs(n.z), 2.5);
         float white = lobe(r, vec3(0.0, 1.0, 0.35), 10.0) * 1.4 + lobe(r, vec3(-0.6, 0.3, 0.75), 40.0) * 2.0;
         return vec3(1.0) * (white + rim * 1.1)
-          + vec3(0.18, 0.91, 0.76) * lobe(r, vec3(1.0, -0.15, 0.3), 18.0) * 0.7
+          + vec3(0.98, 0.49, 0.34) * lobe(r, vec3(1.0, -0.15, 0.3), 18.0) * 0.7
           + vec3(0.83, 0.03, 0.29) * lobe(r, vec3(-1.0, -0.3, -0.1), 18.0) * 0.7;
       }
       float fresnelFunc(vec3 viewDirection, vec3 worldNormal) {

@@ -1,4 +1,4 @@
-/** /writing/<slug>/<lang> — a post's translation, e.g. /writing/how-math-looks/ko */
+/** /writing/<slug>/<lang> — a post's translation, e.g. /writing/linear-algebra-of-ddos/ko */
 
 import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
@@ -10,9 +10,11 @@ import '../../writing.css';
 type Params = { params: Promise<{ slug: string; lang: string }> };
 
 export function generateStaticParams() {
-  return getAllPosts().flatMap((p) =>
+  const params = getAllPosts().flatMap((p) =>
     LANGS.filter((l) => l !== DEFAULT_LANG && p.versions[l]).map((lang) => ({ slug: p.slug, lang })),
   );
+  // a static export fails on an empty list (e.g. no translations yet): render one 404 instead
+  return params.length ? params : [{ slug: '_none', lang: 'ko' }];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

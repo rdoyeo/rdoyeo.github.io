@@ -4,13 +4,12 @@ import SiteNav from '../components/SiteNav';
 import { GALLERY } from '../content/gallery';
 import { ParallaxScroll } from '../components/ui/parallax-scroll';
 
-it('links Projects, Writings and Gallery from the menu, in that order', () => {
+it('links Projects and Writings from the menu, in that order (Gallery is hidden for now)', () => {
   render(<SiteNav />);
   const links = screen.getAllByRole('link').filter((a) => a.closest('#main-navigation'));
   expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
-    ['Projects', '/#projects'],
+    ['Projects', '/projects'],
     ['Writings', '/writing'],
-    ['Gallery', '/gallery'],
   ]);
 });
 

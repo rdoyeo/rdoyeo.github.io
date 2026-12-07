@@ -3,7 +3,7 @@
 /* Sulphur Point has no Hangul; Korean falls back to Noto Sans KR */
 .moksha-page { font-family: var(--font-sulphur), var(--font-korean-sans), sans-serif; }
 
-.moksha-page ::selection { background: #2ddab8; color: #fff; }
+.moksha-page ::selection { background: #e8693f; color: #fff; }
 /* headings default to white; Tailwind colour classes (a later layer) still win */
 @layer base { .moksha-page :is(h1, h2, h3, h4) { font-family: inherit; color: var(--ink); } }
 
@@ -12,8 +12,8 @@
   letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
 }
 
-/* long-form text: a touch brighter than the hero's captions, for reading */
-.moksha-page .prose { color: #b9bcc2; }
-.moksha-page .prose strong { color: var(--ink); }
-.moksha-page .prose h2 { color: var(--teal); }
-.moksha-page .prose :is(h3, h4) { color: var(--ink); }
+/* long-form text in white; links in the accent */
+.moksha-page .prose { color: var(--ink); }
+.moksha-page .prose :is(strong, h2, h3, h4) { color: var(--ink); }
+.moksha-page .prose a { color: var(--accent); text-decoration: none; }
+.moksha-page .prose a:hover { text-decoration: underline; text-underline-offset: 4px; }

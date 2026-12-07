@@ -10,27 +10,28 @@ import { useState } from 'react';
 import type { CSSProperties } from 'react';
 const LABEL = 'font-mono text-[12px] leading-4 font-medium tracking-[0.08em] uppercase';
 const NAV = [
-  // the home page's project section; MokshaHero scrolls to it on #projects
-  { href: '/#projects', label: 'Projects' },
+  // the 3D project scroll (components/ProjectsPage)
+  { href: '/projects', label: 'Projects' },
   { href: '/writing', label: 'Writings' },
-  { href: '/gallery', label: 'Gallery' },
+  // the gallery is hidden for now (app/_gallery)
+  // { href: '/gallery', label: 'Gallery' },
 ];
 
 // the transparent and glass navs sit on the always-dark hero theme, so they keep dark-theme colours
 const DARK_VARS = {
   '--ground': '#0a0c0b', '--raised': '#1a1e1b', '--line': '#272c28',
-  '--ink': '#e9ede8', '--muted': '#949b95', '--green-text': '#5bd684',
+  '--ink': '#e9ede8', '--muted': '#949b95', '--accent': '#fb7e56',
 } as CSSProperties;
 
 /**
- * `transparent`: floats over the home page's scene with no background.
+ * `transparent`: floats over the page's top (the home hero, the projects page's 3D scene), lightly blurred.
  * `glass`: sticky and translucent, for pages in the hero's theme (Writing, Gallery).
  */
 export default function SiteNav({ progress = false, transparent = false, glass = false }: { progress?: boolean; transparent?: boolean; glass?: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
-  const focusRing = 'focus-visible:outline-2 focus-visible:outline-[var(--green-text)] focus-visible:outline-offset-[-5px]';
+  const focusRing = 'focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-[-5px]';
   return (
       <header
         style={transparent || glass ? DARK_VARS : undefined}
@@ -39,7 +40,8 @@ export default function SiteNav({ progress = false, transparent = false, glass =
           'site-header top-0 z-20 flex-none border-b border-[var(--line)]',
           glass ? 'sticky bg-black/70 backdrop-blur-md'
             : !transparent ? 'sticky bg-[var(--ground)]'
-            : 'absolute inset-x-0 bg-transparent',
+            // a light blur, so the menu reads over the home page's halftone
+            : 'absolute inset-x-0 bg-black/15 backdrop-blur-[6px]',
         ].join(' ')}
       >
         <div className="flex min-h-14 flex-wrap items-stretch">
@@ -71,7 +73,7 @@ export default function SiteNav({ progress = false, transparent = false, glass =
                 aria-current={pathname === item.href || pathname?.startsWith(`${item.href}/`) ? 'page' : undefined}
                 className={[
                   'inline-flex min-h-11 items-center text-[var(--muted)] no-underline transition-colors hover:text-[var(--ink)] aria-[current=page]:text-[var(--ink)]',
-                  'focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--green-text)]',
+                  'focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[var(--accent)]',
                   '@max-[700px]:min-h-[52px] @max-[700px]:border-b @max-[700px]:border-[var(--line)] @max-[700px]:last:border-b-0',
                 ].join(' ')}
               >

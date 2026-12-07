@@ -1,5 +1,9 @@
 /**
- * /gallery — artwork and pictures of the dog, in the home hero's theme. Content: content/gallery.ts
+ * Hidden for now: the leading underscore keeps Next from routing this folder. Rename it back to
+ * app/gallery, and turn the Gallery link (components/SiteNav.tsx) and the hero's outro link
+ * (components/moksha/store.ts) back on, to bring the page back.
+ *
+ * /gallery — pictures of the dog, in the home hero's theme. Content: content/gallery.ts
  * One Aceternity parallax scroll (components/ui/parallax-scroll.tsx): pictures in up to three
  * columns that drift apart as you scroll down the page; the columns follow the page's width, the
  * pictures keep their own shapes, and each opens in a large view with a magnifier.

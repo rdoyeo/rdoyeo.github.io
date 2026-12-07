@@ -37,7 +37,7 @@ export default function LangSwitch({ current, hrefs }: { current: Lang; hrefs: P
             lang={it.lang}
             hrefLang={it.lang}
             aria-label={it.name}
-            className={`${base} text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--green-text)]`}
+            className={`${base} text-[var(--muted)] transition-colors hover:text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--accent)]`}
           >
             {it.label}
           </a>
