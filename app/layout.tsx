@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, IBM_Plex_Mono, Figtree, EB_Garamond, Noto_Serif_KR, Noto_Sans_KR, Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { MODE_SCRIPT } from "@/lib/theme-mode";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -20,5 +21,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" data-theme="dark" style={{ colorScheme: 'dark' }} className={cn("font-sans", geist.variable)}><body className={`${sans.variable} ${mono.variable} ${headings.variable} ${serif.variable} ${koreanSerif.variable} ${koreanSans.variable} antialiased`}>{children}</body></html>;
+  return <html lang="en" data-theme="dark" style={{ colorScheme: 'dark' }} className={cn("font-sans", geist.variable)} suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} /></head><body className={`${sans.variable} ${mono.variable} ${headings.variable} ${serif.variable} ${koreanSerif.variable} ${koreanSans.variable} antialiased`}>{children}</body></html>;
 }

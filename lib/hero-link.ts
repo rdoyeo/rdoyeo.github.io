@@ -1,20 +1,17 @@
 /**
  * Links into the projects page's 3D scroll: /projects#projects (the first project) and
- * /projects#project-<n>. The projects start at section 0.
+ * /projects#project-<n>.
  * MokshaHero scrolls to them on arrival and on hashchange.
  */
 
 /** where the 3D project scroll lives */
 export const PAGE = '/projects';
 
-/** the hero section the first project sits at */
-export const FIRST_PROJECT = 0;
-
-/** the hero section a hash points at, or null */
-export function heroOffset(hash: string): number | null {
-  if (hash === '#projects') return FIRST_PROJECT;
+/** the project (0 is the first) a hash points at, or null */
+export function heroProject(hash: string): number | null {
+  if (hash === '#projects') return 0;
   const n = /^#project-(\d+)$/.exec(hash);
-  return n ? Number(n[1]) + FIRST_PROJECT - 1 : null;
+  return n ? Number(n[1]) - 1 : null;
 }
 
 /**

@@ -20,10 +20,10 @@ import Glass from './Glass';
 import Plane from './Plane';
 import { Block, useBlock } from './blocks';
 import type { CustomMaterial } from './materials';
-import state, { lerp } from './store';
+import state, { lerp, projectScroll } from './store';
 import { HeroContext, useOverlay } from './hero-context';
 import { sulphur } from './font';
-import { heroOffset } from '@/lib/hero-link';
+import { heroProject } from '@/lib/hero-link';
 
 /** Photos sample with plain linear minification, as in the original. */
 class LinearTextureLoader extends TextureLoader {
@@ -66,18 +66,19 @@ const CSS = `
 .moksha .outro-link{color:#fff;text-decoration:underline;text-decoration-color:#545454;text-underline-offset:6px;transition:text-decoration-color .15s,color .15s}
 .moksha .outro-link:hover{color:#fb7e56;text-decoration-color:#fb7e56}
 .moksha .outro-link:focus-visible{outline:2px solid #e8693f;outline-offset:4px;border-radius:2px}
-.moksha .project{display:flex;flex-direction:column;gap:12px}
-.moksha .project-meta{font-family:var(--font-plex),monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.moksha .project-tagline{margin:0;color:#fff;font-size:22px;line-height:1.3}
+.moksha .project{display:flex;flex-direction:column;gap:14px;font-family:var(--font-eb-garamond),Georgia,serif;font-size:20px;line-height:1.5;color:#c9ccd1}
+.moksha .project-name{margin:0;font-family:var(--font-eb-garamond),Georgia,serif;font-weight:400;font-size:clamp(34px,3.6vw,56px);line-height:1.05;letter-spacing:-.01em;color:#fff;transform:translateY(-100%)}
+.moksha .project-meta{font-family:var(--font-plex),monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#8b8b8b}
+.moksha .project-tagline{margin:0;color:#fff;font-size:26px;font-weight:400;line-height:1.25}
 .moksha .project p{margin:0}
-.moksha .project a{color:#fff;text-decoration:underline;text-decoration-color:#545454;text-underline-offset:4px}
-.moksha .project a:hover,.moksha .project a:focus-visible{text-decoration-color:#fff}
+.moksha .project a{color:#fb7e56;text-decoration:none}
+.moksha .project a:hover{text-decoration:underline;text-underline-offset:4px}
 .moksha .project-buttons{display:flex;flex-wrap:wrap;gap:12px;padding-top:4px}
-.moksha .project .project-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid #fff;border-radius:6px;font-weight:700;text-decoration:none;transition:background-color .15s,color .15s}
-.moksha .project .project-button.primary{background:#fff;color:#0c0f13}
-.moksha .project .project-button.primary:hover{background:#8b8b8b;border-color:#8b8b8b}
+.moksha .project .project-button{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border:1px solid #fff;border-radius:6px;font-family:var(--font-plex),monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .15s,color .15s,border-color .15s}
+.moksha .project .project-button.primary{background:#fff;color:#000}
+.moksha .project .project-button.primary:hover{background:#fb7e56;border-color:#fb7e56;color:#000;text-decoration:none}
 .moksha .project .project-button.secondary{background:transparent;color:#fff;border-color:#545454}
-.moksha .project .project-button.secondary:hover{border-color:#fff}
+.moksha .project .project-button.secondary:hover{border-color:#fff;text-decoration:none}
 .moksha .project a:focus-visible{outline:2px solid #e8693f;outline-offset:3px}
 `;
 
@@ -94,7 +95,7 @@ function Startup({ onReady }: { onReady: () => void }) {
 
 type ParagraphProps = Omit<(typeof state.paragraphs)[number], 'image'> & { image: Texture; index: number };
 
-/** One project: its name in 3D type, a photo, and the details beneath it. */
+/** One project: its name, a photo, and the details beneath it. */
 function Paragraph({ image, index, offset, factor, aspect, ...project }: ParagraphProps) {
   const { contentMaxWidth: w, canvasWidth, margin, mobile } = useBlock();
   const overlay = useOverlay();
@@ -102,7 +103,6 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
   const alignRight = (canvasWidth - w * size - margin) / 2;
   const pixelWidth = w * state.zoom * size;
   const left = !(index % 2);
-  const color = index % 2 ? '#D40749' : '#FB7E56';
   return (
     <Block factor={factor} offset={offset}>
       <group position={[left ? -alignRight : alignRight, 0, 0]}>
@@ -119,7 +119,6 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
           position={[left || mobile ? (-w * size) / 2 : 0, (-w * size) / 2 / aspect - 0.4, 1]}
         >
           <article className="project">
-            <h2 className="sr-only">{project.name}</h2>
             <span className="project-meta">{project.status} · {project.date}</span>
             <h3 className="project-tagline">{project.tagline}</h3>
             <p>
@@ -140,21 +139,18 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
             )}
           </article>
         </Html>
-        <Text
-          left={left}
-          right={!left}
-          size={w * 0.04}
-          color={color}
-          top
-          position={[((left ? -w : w) * size) / 2, (w * size) / aspect / 2 + 0.5, -1]}
+        <Html
+          portal={overlay}
+          style={{ width: pixelWidth, textAlign: left ? 'left' : 'right' }}
+          position={[(-w * size) / 2, (w * size) / aspect / 2 + 0.25, 1]}
         >
-          {project.name}
-        </Text>
+          <h2 className="project-name">{project.name}</h2>
+        </Html>
         <Block factor={0.2}>
           <Text
             opacity={0.5}
             size={w * 0.5}
-            color="#1A1E2A"
+            color="#16181c"
             position={[((left ? w : -w) / 2) * size, (w * size) / aspect / 1, -10]}
           >
             {'0' + (index + 1)}
@@ -213,8 +209,8 @@ export default function MokshaHero({ footer }: { footer?: ReactNode }) {
   // on arrival and on each click
   useEffect(() => {
     const toProjects = () => {
-      const offset = heroOffset(location.hash);
-      if (offset !== null) hero.scrollToOffset(offset);
+      const project = heroProject(location.hash);
+      if (project !== null) hero.scrollToOffset(projectScroll(project));
     };
     toProjects();
     window.addEventListener('hashchange', toProjects);

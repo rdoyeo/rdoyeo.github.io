@@ -180,3 +180,10 @@ body { background: var(--ground); color: var(--ink); }
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
 }
+/* Light mode (components/ThemeToggle): the dark site with every colour inverted, purple to green,
+   black to white, the home page's halftone included. Photos flip back to their own colours.
+   Dialogs sit in the top layer, outside <html>'s filter, so they're inverted on their own. */
+html[data-mode='light'] { filter: invert(1); }
+html[data-mode='light'] :is(img, video):not([src$='.svg']),
+html[data-mode='light'] dialog[open],
+html[data-mode='light'] dialog::backdrop { filter: invert(1); }

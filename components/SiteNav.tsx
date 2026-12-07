@@ -5,6 +5,7 @@ import PawLogo from './PawLogo';
 import ReadingPaws from './ReadingPaws';
 import SiteSearch from './SiteSearch';
 import CopyEmail from './CopyEmail';
+import ThemeToggle from './ThemeToggle';
 import { followHeroLink } from '@/lib/hero-link';
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
@@ -48,6 +49,14 @@ export default function SiteNav({ progress = false, transparent = false, glass =
           <Link
             href="/"
             aria-label="Doyeon, home"
+            // already home, the link changes no page (and Next leaves the scroll alone): back up to the hero
+            onClick={(e) => {
+              if (pathname !== '/') return;
+              e.preventDefault();
+              closeMenu();
+              if (location.hash) history.replaceState(null, '', '/');
+              window.scrollTo({ top: 0 });
+            }}
             className={`flex min-h-14 items-center border-r border-[var(--line)] px-[clamp(16px,2.4cqw,32px)] no-underline @max-[700px]:min-h-12 ${focusRing}`}
           >
             <PawLogo dark className="size-9 @max-[700px]:size-8" />
@@ -84,6 +93,10 @@ export default function SiteNav({ progress = false, transparent = false, glass =
 
           <SiteSearch
             className={`ml-auto flex min-h-14 cursor-pointer items-center justify-center border-l border-[var(--line)] bg-transparent px-[clamp(16px,2cqw,28px)] text-[var(--muted)] transition-colors hover:bg-[var(--raised)] hover:text-[var(--ink)] @max-[700px]:min-h-12 @max-[700px]:w-12 @max-[700px]:px-0 ${focusRing}`}
+          />
+
+          <ThemeToggle
+            className={`flex min-h-14 cursor-pointer items-center justify-center border-l border-[var(--line)] bg-transparent px-[clamp(16px,2cqw,28px)] text-[var(--muted)] transition-colors hover:bg-[var(--raised)] hover:text-[var(--ink)] @max-[700px]:min-h-12 @max-[700px]:w-12 @max-[700px]:px-0 ${focusRing}`}
           />
 
           <button
