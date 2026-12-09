@@ -153,7 +153,7 @@ function Paragraph({ image, index, offset, factor, aspect, ...project }: Paragra
             color="#16181c"
             position={[((left ? w : -w) / 2) * size, (w * size) / aspect / 1, -10]}
           >
-            {'0' + (index + 1)}
+            {String(index + 1).padStart(2, '0')}
           </Text>
         </Block>
       </group>
