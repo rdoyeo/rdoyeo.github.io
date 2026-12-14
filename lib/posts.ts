@@ -13,12 +13,15 @@
  *   date: 2025-04-02
  *   tags: [mathematics, linear algebra, security]
  *   draft: false            # optional; drafts are hidden
+ *   references: …           # optional; sources cited as [@key], see lib/remark-cite.ts
  *   ---
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { readReferences } from './remark-cite';
+import type { Reference } from './remark-cite';
 
 export const LANGS = ['en', 'ko'] as const;
 export type Lang = (typeof LANGS)[number];
@@ -35,6 +38,7 @@ export type PostVersion = {
   date: string;       // YYYY-MM-DD
   tags: string[];
   body: string;       // the Markdown after the front matter
+  references: Record<string, Reference>;
   minutes: number;
 };
 
@@ -76,6 +80,7 @@ function readVersion(slug: string, lang: Lang): PostVersion | null {
     date: toDate(data.date),
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     body: content,
+    references: readReferences(data.references),
     minutes: readingMinutes(content, lang),
   };
 }

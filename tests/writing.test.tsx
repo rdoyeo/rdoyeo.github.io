@@ -40,3 +40,18 @@ it('opens article images by keyboard, navigates images and restores focus', () =
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(document.activeElement).toBe(first);
 });
+
+it('links [@key] citations to a bibliography that links back to the citing paragraph', () => {
+  const references = {
+    smith: { authors: ['Smith, J.', 'Lee, K.', 'Park, S.'], year: '2024', title: 'A paper', container: 'arXiv', doi: '10.1/x' },
+    adams: { authors: ['Adams, B.'], title: 'Unpublished' },
+  };
+  const html = renderToStaticMarkup(<Markdown source={'Intro.\n\nAs shown [@smith; @adams], and [@missing] stays.'} lang="en" references={references} />);
+  expect(html).toContain('<a class="cite" id="cite-smith-1"');
+  expect(html).toContain('href="#ref-smith">Smith et al., 2024</a>; <a class="cite" id="cite-adams-1"');
+  expect(html).toContain('[@missing]');
+  expect(html.indexOf('id="ref-adams"')).toBeLessThan(html.indexOf('id="ref-smith"'));
+  expect(html).toContain('Smith, J., Lee, K., &amp; Park, S.</span> (2024). <em>A paper</em>. arXiv.');
+  expect(html).toContain('(n.d.). <em>Unpublished</em>');
+  expect(html).toContain('href="#cite-smith-1">¶2</a>');
+});

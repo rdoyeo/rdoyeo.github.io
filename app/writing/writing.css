@@ -63,3 +63,19 @@
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
 .prose [id] { scroll-margin-top: 130px; }
+
+/* citations [@key] and the bibliography after them (lib/remark-cite.ts) */
+.prose .citation { font-style: normal; white-space: nowrap; }
+.prose .citation a { text-decoration-color: var(--line); }
+.prose .citation a:target { background: color-mix(in srgb, var(--accent) 18%, transparent); border-radius: 3px; }
+.prose .bibliography { margin-top: 24px; }
+.prose .bibliography h2 { margin: 0; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+.prose .bibliography ul { list-style: none; padding: 0; gap: 0; }
+.prose .bibliography li { padding: 14px 0 14px 1.6em; text-indent: -1.6em; border-bottom: 1px solid var(--line); line-height: 1.6; }
+.prose .bibliography li:target { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.prose .bib-authors { font-weight: 500; font-variant: small-caps; letter-spacing: 0.02em; }
+.prose .bib-link { font-family: var(--font-plex), ui-monospace, Menlo, monospace; font-size: 0.7em; color: var(--muted); text-decoration: none; overflow-wrap: anywhere; text-indent: 0; }
+.prose .bib-link:hover { color: var(--ink); text-decoration: underline; }
+.prose .bib-back { margin-left: 4px; font-style: normal; color: var(--accent); white-space: nowrap; }
+.prose .bib-back a { color: var(--accent); text-decoration: none; }
+.prose .bib-back a:hover { text-decoration: underline; }

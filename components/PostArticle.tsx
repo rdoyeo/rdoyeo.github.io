@@ -50,7 +50,7 @@ export default function PostArticle({ post, version, link = false }: { post: Pos
       </header>
 
       <ZoomableArticle ko={ko} className="prose flex flex-col gap-6 border-t border-[var(--line)] pt-10">
-        <Markdown source={version.body} lang={version.lang} />
+        <Markdown source={version.body} lang={version.lang} references={version.references} />
       </ZoomableArticle>
     </>
   );

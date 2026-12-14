@@ -3,6 +3,32 @@ title: Painting grey with black and white pixels
 date: 2026-12-05
 tags: [graphics, hardware, mathematics, number theory]
 draft: false
+references:
+  bayer1973:
+    authors: ['Bayer, B. E.']
+    year: 1973
+    title: An optimum method for two-level rendition of continuous-tone pictures
+    pages: pp. 26-11 to 26-15
+    container: IEEE International Conference on Communications
+  ulichney1987:
+    authors: ['Ulichney, R.']
+    year: 1987
+    title: Digital Halftoning
+    container: MIT Press
+  ulichney1993:
+    authors: ['Ulichney, R.']
+    year: 1993
+    title: The void-and-cluster method for dither array generation
+    pages: pp. 332–343
+    container: Proc. SPIE 1913
+    url: https://cv.ulichney.com/papers/1993-void-cluster.pdf
+  qin2020:
+    authors: ['Qin, Z.', 'Wang, H.-I.', 'Chen, Z.-Y.', 'Chen, C.-H.', 'Tien, P.-L.', 'Liu, M.-H.', 'Liu, S.-C.', 'Hung, C.-M.', 'Tsai, C.-C.', 'Huang, Y.-P.']
+    year: 2020
+    title: Digital halftoning method with simultaneously optimized perceptual image quality and drive current for multi-tonal electrophoretic displays
+    pages: pp. 201–209
+    container: Applied Optics 59(1)
+    doi: 10.1364/AO.59.000201
 ---
 
 Look closely at a photo in an old newspaper and the greys fall apart into tiny black dots on white paper. There is no grey ink. Your eye blurs the dots together and fills in the shade. E-ink screens work in much the same way. Some can only make a pixel black or white, and even the better ones manage only a handful of greys, yet they still show photos, shading and smooth gradients.
@@ -57,7 +83,7 @@ S = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-$S$ ("sequential") just counts across the rows like reading a book. $B$ is the **Bayer matrix**, named after Bryce Bayer, who described it in 1973.[^bayer]
+$S$ ("sequential") just counts across the rows like reading a book. $B$ is the **Bayer matrix**, named after Bryce Bayer, who described it in 1973 [@bayer1973].
 
 To draw a shade $g$ between $0$ and $1$, work out how many pixels should be white, $k = \lfloor n^2 g \rfloor$ (the brackets mean "round down"). Then turn on every pixel whose rank is below $k$:
 
@@ -75,7 +101,7 @@ At 50% grey, both matrices turn on exactly 8 pixels. The sequential matrix light
 
 ![Sequential vs. Bayer dithering at 25%, 50% and 75%](/writing/number-theory-of-dithering/compare.png "Figure 2. The same three shades drawn with the sequential matrix (top) and the Bayer matrix (bottom). Each panel repeats a 4×4 tile. The averages match exactly, but the sequential version makes bands while Bayer scatters the pixels evenly.")
 
-That's what makes Bayer dithering appealing: the hard work of choosing *where* pixels go is done once, when the matrix is designed, and drawing any image afterwards is just a comparison per pixel. It isn't perfect. Its regular cross-hatch pattern can still show, and later methods were designed to hide it.[^ulichney]
+That's what makes Bayer dithering appealing: the hard work of choosing *where* pixels go is done once, when the matrix is designed, and drawing any image afterwards is just a comparison per pixel. It isn't perfect. Its regular cross-hatch pattern can still show, and later methods were designed to hide it [@ulichney1987; @ulichney1993].
 
 ## Rule 1: every rank used exactly once
 
@@ -258,7 +284,7 @@ $$
 E_W = \left| \frac{1}{|W|} \sum_{(x, y) \in W} \big( D(x, y) - I(x, y) \big) \right|,
 $$
 
-the gap between how bright the window should be and how bright it actually is. Smaller is better. Spotting repeating artifacts like the diagonals above would also need a look at the pattern's frequencies, which is the approach the halftoning literature takes.[^ulichney]
+the gap between how bright the window should be and how bright it actually is. Smaller is better. Spotting repeating artifacts like the diagonals above would also need a look at the pattern's frequencies, which is the approach the halftoning literature takes [@ulichney1987; @ulichney1993].
 
 ## Back to e-ink
 
@@ -270,7 +296,7 @@ $$
 
 different average shades. A $4 \times 4$ tile on a 16-grey panel can show $15 \cdot 16 + 1 = 241$ of them. These extra shades exist only as averages, though. No single pixel gets any new grey.
 
-Real panels are messier than this model. Brightness isn't perfectly linear, viewing distance changes how much your eye blurs, and how the panel is driven matters too. Making an image *look* best isn't the same as making it cheapest to *draw*: more scattered patterns can mean more particles moving and more power used, and researchers have worked on balancing the two.[^qin]
+Real panels are messier than this model. Brightness isn't perfectly linear, viewing distance changes how much your eye blurs, and how the panel is driven matters too. Making an image *look* best isn't the same as making it cheapest to *draw*: more scattered patterns can mean more particles moving and more power used, and researchers have worked on balancing the two [@qin2020].
 
 ## What the arithmetic buys you
 
@@ -282,9 +308,3 @@ Ordered dithering is a neat example of plain number theory doing real work:
 - **Common factors, cyclic groups and Euler's totient** explain which "multiply and wrap" recipes work, and how many there are.
 
 The lesson running through all of it is the gap between *correct* and *good*. The math can promise that every shade is drawable and every average is right. It can't promise the result looks smooth. That part is about how our eyes see, and it's where the more interesting experiments begin.
-
-[^bayer]: B. E. Bayer, "An optimum method for two-level rendition of continuous-tone pictures," *IEEE International Conference on Communications*, 1973, pp. 26-11 to 26-15.
-
-[^ulichney]: R. Ulichney, *Digital Halftoning*, MIT Press, 1987; and R. Ulichney, "[The void-and-cluster method for dither array generation](https://cv.ulichney.com/papers/1993-void-cluster.pdf)," *Proc. SPIE* 1913, 1993, pp. 332–343.
-
-[^qin]: Z. Qin et al., "[Digital halftoning method with simultaneously optimized perceptual image quality and drive current for multi-tonal electrophoretic displays](https://doi.org/10.1364/AO.59.000201)," *Applied Optics* 59(1), 2020, pp. 201–209.
