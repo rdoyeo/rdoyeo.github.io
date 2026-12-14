@@ -1,0 +1,8 @@
+out/
+*.aux
+*.log
+*.pdf
+macros.tex
+hist.csv
+themes.csv
+__pycache__/

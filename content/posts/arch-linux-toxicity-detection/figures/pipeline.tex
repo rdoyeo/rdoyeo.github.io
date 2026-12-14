@@ -1,0 +1,26 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\input{macros}
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style={draw, thick, minimum width=3.3cm, minimum height=1.5cm, align=center, font=\large},
+  note/.style={font=\small, align=center, text width=3.4cm},
+  flow/.style={-{Stealth[length=3mm]}, thick},
+  count/.style={font=\small\itshape, above, align=center},
+  node distance=2.6cm]
+  \node[stage] (scrape) {\textbf{Scrape}};
+  \node[stage, right=of scrape] (lang) {\textbf{Language}\\\textbf{filter}};
+  \node[stage, right=of lang] (detect) {\textbf{Detect}};
+  \node[stage, right=of detect] (theme) {\textbf{Theme}};
+
+  \node[note, below=1mm of scrape]  {Newbie Corner,\\board pages 1--150};
+  \node[note, below=1mm of lang]    {strip logs \& code,\\keep English};
+  \node[note, below=1mm of detect]  {\texttt{toxic-bert},\\$p_{\mathrm{toxic}}(c) \ge \tau$};
+  \node[note, below=1mm of theme]   {TF-IDF cosine to\\five descriptions};
+
+  \draw[flow] (scrape) -- node[count] {\COMMENTS\\comments} (lang);
+  \draw[flow] (lang)   -- node[count] {\KEPT\\English} (detect);
+  \draw[flow] (detect) -- node[count] {\ifx\TOXIC\empty toxic\else\TOXIC\\toxic\fi} (theme);
+\end{tikzpicture}
+\end{document}

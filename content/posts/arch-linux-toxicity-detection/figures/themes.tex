@@ -1,0 +1,19 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{macros}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=12cm, height=6.5cm,
+  xbar, bar width=11pt, xmin=0, enlarge y limits=0.12,
+  y dir=reverse, symbolic y coords/.expanded={\THEMES}, ytick=data,
+  xlabel={toxic comments}, axis line style={thick},
+  tick align=outside, tick pos=left, axis y line*=left, axis x line*=bottom,
+  nodes near coords, nodes near coords align=horizontal,
+  every node near coord/.append style={font=\normalsize},
+  label style={font=\large}, tick label style={font=\normalsize}]
+  \addplot[fill=black!80, draw=none] table[x=n, y=theme, col sep=comma] {themes.csv};
+\end{axis}
+\end{tikzpicture}
+\end{document}

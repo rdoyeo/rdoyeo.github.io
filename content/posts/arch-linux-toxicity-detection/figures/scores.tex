@@ -1,0 +1,22 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{macros}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=13cm, height=7cm,
+  xmin=0, xmax=1, ymode=log, ymin=0.7, log origin=infty,
+  xlabel={$p_{\mathrm{toxic}}(c)$}, ylabel={comments (log scale)},
+  xtick={0,0.1,...,1}, xticklabel style={/pgf/number format/fixed},
+  tick align=outside, tick pos=left, axis lines*=left, axis line style={thick},
+  label style={font=\large}, tick label style={font=\normalsize}]
+  \addplot[ybar interval, fill=black!80, draw=white, line width=0.3pt]
+    table[x=lo, y=n, col sep=comma] {hist.csv};
+  \draw[thick, dashed] (axis cs:\TAU,0.7) -- (axis cs:\TAU,\YTOP)
+    node[pos=1, anchor=south west, xshift=2pt, font=\normalsize] {$\tau = \TAU$};
+  \node[anchor=north east, align=right, font=\normalsize] at (rel axis cs:0.97,0.97)
+    {\TOXIC\ of \KEPT\ comments\\at or above $\tau$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
