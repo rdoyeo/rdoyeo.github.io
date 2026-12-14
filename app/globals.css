@@ -181,16 +181,16 @@ body { background: var(--ground); color: var(--ink); }
   --sidebar-ring: oklch(0.556 0 0);
 }
 /* Light mode (components/ThemeToggle): the dark site with every colour inverted, purple to green,
-   black to white, the home page's halftone included. Photos flip back to their own colours
-   (the projects page's 3D photos in their shader, components/moksha/materials.ts).
+   black to white, the home page's halftone included. Every other image (photos, post figures, SVGs)
+   flips back to its own colours (the projects page's 3D photos in their shader, components/moksha/materials.ts).
    Dialogs sit in the top layer, outside <html>'s filter, so they're inverted on their own. */
 html[data-mode='light'] { filter: invert(1); }
-html[data-mode='light'] :is(img, video):not([src$='.svg']),
+html[data-mode='light'] :is(img, video),
 html[data-mode='light'] dialog[open],
 html[data-mode='light'] dialog::backdrop { filter: invert(1); }
 
 /* The search dialog (components/SiteSearch) is the exception: rather than inverted, it has its own light glass,
-   since a filter on the dialog would cut its backdrop blur off from the page. Light values are the dark ones inverted. */
+   since a filter on the dialog would cut its backdrop blur off from the page. In light mode it's frosted white glass. */
 .site-search {
   --search-ink: #fff; --search-muted: #8b8b8b; --search-faint: rgb(255 255 255 / 35%); --search-accent: #fb7e56;
   --search-glass: rgb(0 0 0 / 55%); --search-line: rgb(255 255 255 / 10%); --search-hover: rgb(255 255 255 / 7%);
@@ -200,7 +200,7 @@ html[data-mode='light'] dialog::backdrop { filter: invert(1); }
 html[data-mode='light'] dialog.site-search[open] {
   filter: none;
   --search-ink: #161217; --search-muted: #6b6b6b; --search-faint: rgb(0 0 0 / 35%); --search-accent: #0481a9;
-  --search-glass: rgb(255 255 255 / 60%); --search-line: rgb(0 0 0 / 10%); --search-hover: rgb(0 0 0 / 5%);
-  --search-scrim: rgb(255 255 255 / 30%);
-  --search-shadow: 0 24px 80px rgb(0 0 0 / 14%), inset 0 1px 0 rgb(255 255 255 / 70%);
+  --search-glass: rgb(255 255 255 / 72%); --search-line: rgb(0 0 0 / 8%); --search-hover: rgb(0 0 0 / 4%);
+  --search-scrim: rgb(255 255 255 / 25%);
+  --search-shadow: 0 24px 80px rgb(0 0 0 / 12%), 0 2px 8px rgb(0 0 0 / 4%), inset 0 0 0 1px rgb(255 255 255 / 70%), inset 0 1px 0 rgb(255 255 255 / 95%);
 }

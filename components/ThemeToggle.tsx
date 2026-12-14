@@ -3,7 +3,7 @@
 /**
  * The menu bar's light/dark switch. Light mode is the dark site with every colour inverted
  * (globals.css: a filter on <html>), so purple turns green and black turns white — the home
- * page's halftone included. Photos are inverted back to their own colours.
+ * page's halftone included. Every other image is inverted back to its own colours.
  * Light is the default; a switch to dark is kept in localStorage and applied before paint by the script in app/layout.tsx.
  */
 

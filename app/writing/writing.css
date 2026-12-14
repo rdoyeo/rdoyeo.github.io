@@ -33,9 +33,6 @@
 .prose figure { margin: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .prose figure img { max-width: 100%; height: auto; }
 .prose figcaption { font-size: 15px; color: var(--muted); text-align: center; }
-/* diagrams exported as black-on-transparent SVG (e.g. from TikZ) turn light in dark mode */
-[data-theme='dark'] .prose figure img[src$='.svg'],
-[data-theme='dark'] .zoom-frame img[src$='.svg'] { filter: invert(0.92); }
 /* images open in a large view on click */
 .prose img[data-zoom] { cursor: zoom-in; border-radius: 8px; transition: transform .25s ease; }
 .prose img[data-zoom]:hover { transform: scale(1.015); }
